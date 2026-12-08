@@ -1,0 +1,84 @@
+
+/* Navbar */
+.Navbar {
+    width: 100%;
+    padding: 20px 8%;
+    background-color: #121212;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+}
+
+/* Website Logo */
+.logo {
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #FF6B35;
+}
+
+/* Signup and Login Buttons */
+.NavbarBtn {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.NavbarBtn a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Signup */
+.Signup {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+    border: 1px solid #FF6B35;
+}
+
+.Signup:hover {
+    background-color: #FF914D;
+    border-color: #FF914D;
+}
+
+/* Login */
+.Login {
+    color: #FFFFFF;
+    border: 1px solid #FF6B35;
+}
+
+.Login:hover {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+}
+
+/* Responsive Navbar */
+@media (max-width: 600px) {
+    .Navbar {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .NavbarBtn {
+        gap: 10px;
+    }
+
+    .NavbarBtn a {
+        padding: 8px 13px;
+        font-size: 13px;
+    }
+}
