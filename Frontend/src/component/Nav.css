@@ -1,84 +1,115 @@
 
 /* Navbar */
+
 .Navbar {
-    width: 100%;
-    padding: 20px 8%;
-    background-color: #121212;
+  width: 100%;
+  padding: 20px 8%;
+  box-sizing: border-box;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    box-sizing: border-box;
+  background-color: #FFFDF7;
+  position: relative;
+  z-index: 10;
 }
 
 /* Website Logo */
+
 .logo {
-    color: #FFFFFF;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 1px;
+  color: #492638;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
 }
 
 .logo span {
-    color: #FF6B35;
+  color: #000000;
 }
 
-/* Signup and Login Buttons */
+/* Navbar Buttons */
+
 .NavbarBtn {
-    display: flex;
-    align-items: center;
-    gap: 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 
 .NavbarBtn a {
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 10px 22px;
-    border-radius: 6px;
-    transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+
+  padding: 10px 24px;
+  border-radius: 30px;
+
+  transition: all 0.3s ease;
 }
 
-/* Signup */
+/* Signup Button */
+
 .Signup {
-    background-color: #FF6B35;
-    color: #FFFFFF;
-    border: 1px solid #FF6B35;
+  background-color: #492638;
+  color: #FFFFFF;
+  border: 2px solid #492638;
 }
 
 .Signup:hover {
-    background-color: #FF914D;
-    border-color: #FF914D;
+  background-color: #FF6B35;
+  border-color: #FF6B35;
+  transform: translateY(-3px);
 }
 
-/* Login */
+/* Login Button */
+
 .Login {
-    color: #FFFFFF;
-    border: 1px solid #FF6B35;
+  color: #492638;
+  background-color: transparent;
+  border: 2px solid #492638;
 }
 
 .Login:hover {
-    background-color: #FF6B35;
-    color: #FFFFFF;
+  background-color: #492638;
+  color: #FFFFFF;
+  transform: translateY(-3px);
 }
 
 /* Responsive Navbar */
+
 @media (max-width: 600px) {
-    .Navbar {
-        padding: 16px 5%;
-    }
 
-    .logo {
-        font-size: 23px;
-    }
+  .Navbar {
+    padding: 16px 5%;
+  }
 
-    .NavbarBtn {
-        gap: 10px;
-    }
+  .logo {
+    font-size: 23px;
+  }
 
-    .NavbarBtn a {
-        padding: 8px 13px;
-        font-size: 13px;
-    }
+  .NavbarBtn {
+    gap: 10px;
+  }
+
+  .NavbarBtn a {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .NavbarBtn {
+    gap: 6px;
+  }
+
+  .NavbarBtn a {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
 }

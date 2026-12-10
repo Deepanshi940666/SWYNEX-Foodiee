@@ -1,0 +1,176 @@
+
+/* Signup Page */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.SignupPage {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #F4AFAB;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+  color: #492638;
+}
+
+/* Heading */
+
+.SignupPage h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.SignupPage > p {
+  font-size: 16px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Signup Form */
+
+.Details {
+  width: 100%;
+  max-width: 450px;
+  background-color: #FFFDF7;
+
+  padding: 35px;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  box-shadow: 0 10px 30px rgba(73, 38, 56, 0.12);
+}
+
+/* Input Fields */
+
+.Details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.Details label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #492638;
+}
+
+.Details input {
+  width: 100%;
+  padding: 13px 15px;
+
+  border: 1px solid #DCCBCB;
+  border-radius: 9px;
+
+  outline: none;
+  font-size: 15px;
+  background-color: white;
+}
+
+.Details input:focus {
+  border-color: #FF6B35;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.12);
+}
+
+/* Password Box */
+
+.PasswordBox {
+  position: relative;
+  width: 100%;
+}
+
+.PasswordBox input {
+  width: 100%;
+  padding: 13px 45px 13px 15px;
+}
+
+/* Eye Button */
+
+.Details .EyeButton {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  color: #492638;
+  border: none;
+  cursor: pointer;
+}
+
+.Details .EyeButton:hover {
+  background: transparent;
+  transform: translateY(-50%);
+}
+
+/* Signup Button */
+
+.Details .submitbtn {
+  width: 100%;
+  padding: 14px;
+
+  background-color: #FF6B35;
+  color: white;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.Details .submitbtn:hover {
+  background-color: #E95725;
+  transform: translateY(-2px);
+}
+
+/* Login Link */
+
+.SignupPage a {
+  color: #FF6B35;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.SignupPage a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+  .SignupPage {
+    padding: 25px 15px;
+  }
+
+  .SignupPage h1 {
+    font-size: 28px;
+  }
+
+  .Details {
+    padding: 25px 20px;
+  }
+}

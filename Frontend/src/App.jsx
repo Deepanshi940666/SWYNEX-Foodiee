@@ -1,14 +1,19 @@
 // import React from 'react'
-import Nav from './component/Nav'
-import Welcome from './pages/Welcome'
+import {  Routes, Route } from "react-router-dom";
+import Nav from "./component/Nav";
+import SignUp from "./pages/SignUp";
+import Welcome from "./pages/Welcome";
 
 const App = () => {
   return (
     <div>
       <Nav />
-      <Welcome />
+      <Routes>
+        <Route path="/" element={<Welcome />} />
+        <Route path="/signup" element={<SignUp />} />
+      </Routes>
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;

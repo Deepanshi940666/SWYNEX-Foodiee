@@ -1,0 +1,295 @@
+/* Main Welcome Page */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.Welcome {
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Section */
+
+.Hero {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 40px 8%;
+
+  position: relative;
+  gap: 40px;
+
+  transition: background-color 0.8s ease;
+}
+
+/* Left Side - Content */
+
+.HeroContent {
+  width: 50%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 20px;
+  z-index: 2;
+}
+
+.Tagline {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #4A2635;
+}
+
+.HeroContent h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 800;
+  line-height: 1.15;
+  max-width: 550px;
+  color: #351B2A;
+
+  animation: fadeUp 0.6s ease;
+}
+
+.HeroContent p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 480px;
+  color: #513443;
+
+  animation: fadeUp 0.8s ease;
+}
+
+/* Buttons */
+
+.AllBtn {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.ExploreBtn,
+.GetStartedBtn {
+  text-decoration: none;
+
+  padding: 14px 28px;
+  border-radius: 30px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.ExploreBtn {
+  background-color: #492638;
+  color: white;
+  border: 2px solid #492638;
+}
+
+.GetStartedBtn {
+  background-color: transparent;
+  color: #492638;
+  border: 2px solid #492638;
+}
+
+.ExploreBtn:hover,
+.GetStartedBtn:hover {
+  transform: translateY(-4px);
+}
+
+.GetStartedBtn:hover {
+  background-color: #492638;
+  color: white;
+}
+
+/* Right Side - Food Visual */
+
+.HeroVisual {
+  width: 50%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 25px;
+  position: relative;
+}
+
+/* Main Food Image */
+
+.FoodImage {
+  width: 100%;
+  max-width: 520px;
+  height: 490px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.FoodImage img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  animation: foodAppear 0.7s ease;
+}
+
+/* Food Image Animation */
+
+@keyframes foodAppear {
+  from {
+    opacity: 0;
+    transform: translateX(35px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Text Animation */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Food Category Thumbnails */
+
+.FoodCategories {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.Category {
+  width: 70px;
+  height: 70px;
+
+  border-radius: 50%;
+  border: 3px solid transparent;
+
+  background-color: rgba(255, 255, 255, 0.45);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+  cursor: pointer;
+
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.Category img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.Category:hover {
+  transform: scale(1.1);
+}
+
+/* Active Thumbnail */
+
+.Category.active {
+  border: 3px solid #FF6B35;
+  background-color: white;
+  transform: scale(1.12);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+  .Hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 6%;
+    gap: 30px;
+  }
+
+  .HeroContent {
+    width: 100%;
+    align-items: center;
+  }
+
+  .HeroContent h1 {
+    font-size: 40px;
+  }
+
+  .HeroContent p {
+    font-size: 15px;
+  }
+
+  .AllBtn {
+    justify-content: center;
+  }
+
+  .HeroVisual {
+    width: 100%;
+  }
+
+  .FoodImage {
+    height: 300px;
+  }
+
+  .FoodCategories {
+    gap: 12px;
+  }
+
+  .Category {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .HeroContent h1 {
+    font-size: 32px;
+  }
+
+  .FoodImage {
+    height: 250px;
+  }
+
+  .Category {
+    width: 52px;
+    height: 52px;
+  }
+}
