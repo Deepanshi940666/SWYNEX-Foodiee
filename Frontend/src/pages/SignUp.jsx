@@ -8,8 +8,8 @@ const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-//   const [showPassword, setShowPassword] = useState(false);
-// const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -67,7 +67,7 @@ const SignUp = () => {
 
           <div className="PasswordBox">
             <input
-              type="password"
+              type= {showPassword ? "text" : "password"}
               id="password"
               placeholder="Create a password"
               value={password}
@@ -79,6 +79,7 @@ const SignUp = () => {
               type="button"
               className="EyeButton"
               aria-label="Show password"
+              onClick={() => setShowPassword(!showPassword)}
             >
               <Eye size={18} />
             </button>
@@ -93,7 +94,7 @@ const SignUp = () => {
 
           <div className="PasswordBox">
             <input
-              type="password"
+              type= {showConfirmPassword ? "text" : "password"}
               id="confirmPassword"
               placeholder="Confirm your password"
               value={confirmPassword}
@@ -105,6 +106,7 @@ const SignUp = () => {
               type="button"
               className="EyeButton"
               aria-label="Show confirm password"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
             >
               <Eye size={18} />
             </button>
