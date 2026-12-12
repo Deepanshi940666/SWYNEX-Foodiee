@@ -1,0 +1,231 @@
+/* ================= PAGE ================= */
+.LoginPage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 40px 6%;
+  box-sizing: border-box;
+  background-color: #FFFBF3;
+  color: #3A1A12;
+}
+
+/* Food doodle pattern (halka, alag layer mein) */
+.LoginPage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/FoodDoodle.png");
+  background-repeat: repeat;
+  background-size: 420px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.LoginHero,
+.LoginPage .Details {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= LEFT SIDE ================= */
+.LoginHero {
+  text-align: center;
+  max-width: 380px;
+}
+
+.PlateCircle {
+  width: 320px;
+  height: 320px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: #FCE4A1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 40px rgba(139, 20, 9, 0.18);
+}
+
+.PlateCircle img {
+  width: 85%;
+}
+
+.LoginHero h2 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  color: #8B1409;
+}
+
+.LoginHero p {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* ================= FORM CARD ================= */
+.LoginPage .Details {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  border: 1px solid rgba(139, 20, 9, 0.12);
+  box-shadow:
+    0 10px 40px rgba(139, 20, 9, 0.15),
+    0 0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+.LoginBrand {
+  margin: 0;
+  font-size: 26px;
+  color: #8B1409;
+  text-align: center;
+}
+
+.Details h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+  color: #3A1A12;
+}
+
+.LoginSub {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* ================= INPUTS ================= */
+.LoginPage input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(58, 26, 18, 0.25);
+  border-radius: 12px;
+  box-sizing: border-box;
+  font-size: 15px;
+  background: #fff;
+  color: #3A1A12;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.LoginPage input:focus {
+  border-color: #8B1409;
+  box-shadow: 0 0 0 3px rgba(139, 20, 9, 0.15);
+}
+
+.PasswordBox {
+  position: relative;
+}
+
+.PasswordBox input {
+  padding-right: 42px;
+}
+
+.Details .EyeButton {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #3A1A12;
+}
+
+/* ================= LINKS & BUTTON ================= */
+.ForgotLink {
+  align-self: flex-end;
+  font-size: 14px;
+  color: #8B1409;
+  text-decoration: none;
+}
+
+.ForgotLink:hover {
+  text-decoration: underline;
+}
+
+.Details .submitbtn {
+  width: 100%;
+  padding: 12px;
+  background: #8B1409;
+  color: #fff;
+  border: none;
+  border-radius: 999px;       /* pill button */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.Details .submitbtn:hover {
+  background: #B3200F;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(139, 20, 9, 0.35);
+}
+
+.ErrorMsg {
+  margin: 0;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+.SwitchText {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.SwitchText a {
+  color: #8B1409;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .LoginPage {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 16px;
+  }
+
+  .PlateCircle {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+.OtpInput {
+  text-align: center;
+  font-size: 22px !important;
+  letter-spacing: 10px;
+  font-weight: 600;
+}
+
+.SuccessMsg {
+  margin: 0;
+  color: #2e7d32;
+  font-size: 14px;
+  text-align: center;
+}
+
+.Details .LinkBtn {
+  background: transparent;
+  border: none;
+  color: #8B1409;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+}
