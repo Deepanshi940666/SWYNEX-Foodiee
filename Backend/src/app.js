@@ -1,7 +1,12 @@
-const express = require('express')
+const express = require("express");
+const cors = require("cors");
 
-const app = express()
+const app = express();
 
-app.use(express.json()) // middleware
+app.use(cors({ origin: "http://localhost:5173" }));
+app.use(express.json()); // middleware
 
-module.exports = app
+const authRoutes = require("./routes/authRoutes");
+app.use("/api/auth", authRoutes);
+
+module.exports = app;
