@@ -24,7 +24,7 @@ function Login() {
     setEmail("");
     setPassword("");
     setShowPassword(false);
-    navigate("/");
+    navigate("/home");
   };
 
   return (

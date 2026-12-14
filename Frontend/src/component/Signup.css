@@ -174,3 +174,8 @@
     padding: 25px 20px;
   }
 }
+.ErrorMsg {
+  color: #c0392b;
+  font-size: 14px;
+  margin: 0;
+}

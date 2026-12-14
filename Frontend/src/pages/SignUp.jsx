@@ -2,6 +2,7 @@ import { useState } from "react";
 import "../component/Signup.css";
 import { Eye } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const SignUp = () => {
   const [name, setName] = useState("");
@@ -10,30 +11,39 @@ const SignUp = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (password !== confirmPassword) {
-      alert("Passwords do not match!");
+      setError("Passwords do not match!");
       return;
     }
 
     if (password.length < 8) {
-      alert("Password Should be of 8 letters!");
+      setError("Password Should be of 8 letters!");
       return;
     }
+    try {
+      await axios.post("http://localhost:3000/api/auth/signup", {
+        name,
+        email,
+        password,
+      });
 
-    setName("");
-    setEmail("");
-    setPassword("");
-    setConfirmPassword("");
+      
+      setName("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+      setError("");
+      navigate("/login");
 
-    alert("Account Created Successfully!");
-
-    navigate("/home");
-    
+    } catch (err) {
+      setError(err.response?.data?.message || "Something went wrong");
+    }
   };
 
   return (
@@ -120,6 +130,8 @@ const SignUp = () => {
             </button>
           </div>
         </div>
+
+        {error && <p className="ErrorMsg">{error}</p>}
 
         <button className="submitbtn" type="submit">
           Create Account
