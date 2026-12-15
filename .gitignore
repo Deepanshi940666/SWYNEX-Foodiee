@@ -1,0 +1,8 @@
+# Environment variables
+Backend/.env
+Backend/.env.*
+!Backend/.env.example
+
+# Dependencies
+Backend/node_modules/
+Frontend/node_modules/
