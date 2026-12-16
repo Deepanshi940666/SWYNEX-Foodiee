@@ -11,4 +11,6 @@ const transporter = nodemailer.createTransport({
     }
 });
 
+transporter.verify((err) => console.log(err ? err.message : "Email ready"));
+
 module.exports = transporter;
