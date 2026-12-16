@@ -1,415 +1,393 @@
-# FoodieHub
-## Full Stack Application: Project Architecture
+# 🍽️ FoodieHub — Food Ordering & Delivery Platform
 
-| | |
-|---|---|
-| **Internship** | SWYNEX Technologies, Full Stack Developer Internship |
-| **Intern** | Deepanshi Gupta |
-| **Intern ID** | SWX-2026-004652 |
-| **Technology Stack** | MERN (MongoDB, Express.js, React.js, Node.js) |
-| **Project Category** | Food Ordering and Delivery Platform |
-| **Project Status** | Architecture planning and initial development (see Section 10) |
+A full-stack food ordering and delivery application built using the **MERN Stack (MongoDB, Express.js, React.js and Node.js)**.
+
+FoodieHub brings customers, administrators and delivery partners together through a single platform. Customers can explore food categories, discover meals and place orders, while administrators and delivery partners can manage the ordering and delivery process.
+
+> Developed as part of the SWYNEX Technologies Full Stack Developer Internship.
 
 ---
 
-## 1. Project Overview
+## 📌 Table of Contents
 
-FoodieHub is a MERN-stack food ordering and delivery web application. It allows users to explore multiple cuisines (Indian, Italian, Healthy and Desserts), order food online and track their orders.
-
-The application supports three user roles: **Customer**, **Admin** and **Delivery Partner**.
-
-React.js is used for the frontend. Node.js and Express.js handle the backend, and MongoDB stores the application data.
-
-### Project Objectives
-
-- Provide an interactive food browsing experience.
-- Allow users to register, log in securely and recover forgotten passwords.
-- Provide food search and category filtering.
-- Enable customers to manage a shopping cart.
-- Allow customers to place and track orders.
-- Provide administrative controls for managing food, orders and users.
-- Support delivery management and verification.
-
----
-
-## 2. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Structure |
-| CSS3 | Styling and responsive design |
-| JavaScript | Application logic |
-| React.js | Frontend development |
-| React Router DOM | Client-side navigation |
-| Axios | API communication |
-| Node.js | Backend runtime |
-| Express.js | REST API development |
-| MongoDB | Database |
-| Mongoose | Database modelling |
-| bcryptjs | Password hashing |
-| JSON Web Token (JWT) | Authentication |
-| Nodemailer | Sending OTP emails (planned) |
-| dotenv | Environment configuration |
-| cors | Cross-origin request handling |
-| Git and GitHub | Version control |
+- [About the Project](#-about-the-project)
+- [Key Features](#-key-features)
+- [User Roles](#-user-roles)
+- [Technology Stack](#-technology-stack)
+- [Application Architecture](#-application-architecture)
+- [Database Design](#-database-design)
+- [API Documentation](#-api-documentation)
+- [Application Screens](#-application-screens)
+- [Project Structure](#-project-structure)
+- [Installation and Setup](#-installation-and-setup)
+- [Environment Variables](#-environment-variables)
+- [Security](#-security-considerations)
+- [Development Progress](#-development-progress)
+- [Future Enhancements](#-future-enhancements)
+- [Author](#-author)
 
 ---
 
-## 3. System Architecture
+## 🌟 About the Project
+
+FoodieHub is designed to provide a convenient and interactive online food ordering experience.
+
+The application offers multiple food categories, including:
+
+- 🇮🇳 Indian
+- 🇮🇹 Italian
+- 🥗 Healthy
+- 🍰 Desserts
+
+The platform follows a modular architecture with separate frontend, backend and database layers.
+
+It is designed around three user roles:
+
+- Customer
+- Admin
+- Delivery Partner
+
+The project focuses on implementing practical full-stack development concepts, including REST APIs, authentication, database modelling, role-based authorization and frontend-backend integration.
+
+## ✨ Key Features
+
+### 👤 Authentication and User Management
+
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Form validation and error handling.
+- Forgot password and OTP-based password recovery.
+- Role-based access control.
+
+### 🍕 Food Browsing
+
+- Multiple food categories.
+- Food listings and product details.
+- Food search and category filtering.
+- Food availability management.
+
+### 🛒 Cart Management
+
+- Add food items to cart.
+- Update item quantities.
+- Remove items.
+- Automatic cart total calculation.
+
+### 📦 Order Management
+
+- Place food orders.
+- View order history.
+- Track order status.
+- Manage delivery information.
+
+### 🛠️ Admin Dashboard
+
+- Manage food items.
+- Manage customer accounts.
+- View and manage orders.
+- Assign delivery partners.
+
+### 🚚 Delivery Management
+
+- View assigned orders.
+- Update delivery status.
+- Manage delivery availability.
+- Delivery verification.
+
+*Features are implemented incrementally. Refer to Development Progress for their current implementation status.*
+
+---
+
+## 👥 User Roles
+
+| Role             | Responsibilities                                              |
+| ---------------- | ------------------------------------------------------------- |
+| Customer         | Browse food, manage cart, place orders and view order history |
+| Admin            | Manage food, users, orders and delivery assignments           |
+| Delivery Partner | View assigned deliveries and update delivery status           |
+
+---
+
+## 💻 Technology Stack
+
+### Frontend
+
+| Technology       | Purpose                           |
+| ---------------- | --------------------------------- |
+| React.js         | Component-based UI development    |
+| JavaScript       | Application logic                 |
+| HTML5            | Page structure                    |
+| CSS3             | Styling and responsive layouts    |
+| React Router DOM | Client-side routing               |
+| Axios            | HTTP requests and API integration |
+
+### Backend
+
+| Technology     | Purpose                         |
+| -------------- | ------------------------------- |
+| Node.js        | JavaScript runtime              |
+| Express.js     | Backend framework and REST APIs |
+| Mongoose       | MongoDB object modelling        |
+| bcryptjs       | Password hashing                |
+| JSON Web Token | Authentication                  |
+| Nodemailer     | OTP email delivery              |
+| dotenv         | Environment configuration       |
+| cors           | Cross-origin request handling   |
+
+### Database and Tools
+
+| Technology | Purpose                 |
+| ---------- | ----------------------- |
+| MongoDB    | NoSQL database          |
+| Git        | Version control         |
+| GitHub     | Source code management  |
+| Postman    | API testing             |
+| VS Code    | Development environment |
+
+---
+
+## 🏗️ Application Architecture
 
 FoodieHub follows a three-layer architecture.
 
 ```mermaid
 flowchart TD
-    A[React Frontend<br/>Pages, Components, Router] -->|Axios HTTP requests| B[Express.js REST API<br/>Routes]
-    B --> C[Middleware<br/>JWT verification, role check]
-    C --> D[Controllers<br/>Business logic]
-    D --> E[Mongoose Models]
-    E --> F[(MongoDB Database)]
-    D -->|OTP emails| G[Nodemailer]
+    A["React Frontend"] -->|"Axios / HTTP Requests"| B["Express REST API"]
+    B --> C["Middleware"]
+    C --> D["Controllers"]
+    D --> E["Mongoose Models"]
+    E --> F[("MongoDB")]
+    D --> G["Email Service"]
 ```
 
-### A. Presentation Layer (Frontend)
+### 1. Presentation Layer
 
-Built with React.js. Responsibilities:
+The frontend is developed using React.js.
 
-- Render pages and manage user interaction.
-- Perform client-side form validation.
-- Display food categories and products.
-- Manage cart interactions.
-- Communicate with the backend through Axios.
-- Store the authentication token in the browser after login.
+Responsibilities:
 
-### B. Application Layer (Backend)
+- Render application pages and reusable components.
+- Handle user interactions.
+- Validate forms.
+- Manage navigation using React Router.
+- Communicate with backend APIs through Axios.
 
-Built with Node.js and Express.js. Responsibilities:
+### 2. Application Layer
 
-- Handle HTTP requests and responses.
-- Validate incoming data on the server.
-- Authenticate users and verify JWT tokens.
-- Enforce role-based authorization.
-- Generate, hash and verify one-time passwords (OTP).
+The backend uses Node.js and Express.js.
+
+Responsibilities:
+
+- Handle incoming HTTP requests.
+- Validate incoming data.
+- Implement business logic.
+- Authenticate users using JWT.
+- Apply role-based authorization.
 - Process food, cart and order operations.
 
-### C. Database Layer
+### 3. Database Layer
 
-Built with MongoDB and Mongoose. Responsibilities:
+MongoDB stores application data, while Mongoose provides schema modelling and database interaction.
 
-- Store user accounts and credentials (hashed).
-- Store food products, carts and orders.
-- Store temporary OTP records with automatic expiry.
-- Store delivery partner information.
+Responsibilities:
+
+- Store user accounts.
+- Manage food information.
+- Store carts and orders.
+- Maintain delivery information.
+- Store temporary OTP records.
+
+---
+
+## 🗄️ Database Design
+
+The application is designed around the following collections:
+
+| Collection      | Purpose                                          |
+| --------------- | ------------------------------------------------ |
+| User            | Customer, admin and delivery partner accounts    |
+| Food            | Food items, categories, prices and availability  |
+| Cart            | Customer cart information                        |
+| Order           | Customer orders and order status                 |
+| DeliveryPartner | Delivery partner information                     |
+| OTP             | Temporary password recovery verification records |
+
+### Important Relationships
+
+- One customer can place multiple orders.
+- One customer can have an active cart.
+- A cart can contain multiple food items.
+- An order can contain multiple food items.
+- One delivery partner can handle multiple assigned orders.
+- OTP records are associated with password recovery requests.
 
 ### Authentication Flow
 
-1. **Signup:** the user submits name, email and password. The server validates the data, checks that the email is unique, hashes the password with bcrypt and saves the account.
-2. **Login:** the server finds the user, compares the password using `bcrypt.compare` and returns a signed JWT (valid for 7 days) with basic user details.
-3. **Protected requests:** the frontend sends the token with each request. Middleware verifies it before the controller runs.
-4. **Password recovery:** the server generates the OTP, stores it hashed with an expiry time and emails it. The OTP is never generated or stored on the client.
+1. **Registration:** User submits account information.
+2. **Validation:** Backend validates input and checks email uniqueness.
+3. **Password Hashing:** bcrypt hashes the password before storage.
+4. **Login:** Backend verifies the submitted password.
+5. **Token Generation:** A JWT is issued after successful authentication.
+6. **Protected Requests:** Authentication middleware verifies the token before allowing access to protected resources.
+7. **Password Recovery:** The backend generates and verifies OTPs for password reset requests.
 
 ---
 
-## 4. Database Design: Data Models
+## 🔌 API Documentation
 
-### A. User
+All backend API endpoints use the `/api` prefix.
 
-Stores account information for all roles.
+### Authentication APIs
 
-| Field | Type | Notes |
-|---|---|---|
-| name | String | Required |
-| email | String | Required, unique, lowercase |
-| password | String | Required, stored as a bcrypt hash |
-| role | String | `customer`, `admin` or `delivery` (default: `customer`) |
-| phone | String | Optional |
-| address | String | Optional |
-| createdAt, updatedAt | Date | Added automatically |
+| Method | Endpoint                    | Description               |
+| ------ | --------------------------- | ------------------------- |
+| POST   | `/api/auth/signup`          | Register a new account    |
+| POST   | `/api/auth/login`           | Authenticate a user       |
+| POST   | `/api/auth/forgot-password` | Request password recovery |
+| POST   | `/api/auth/verify-otp`      | Verify recovery OTP       |
+| POST   | `/api/auth/reset-password`  | Reset account password    |
 
-### B. Food
+### Food APIs
 
-| Field | Type | Notes |
-|---|---|---|
-| name | String | Required |
-| description | String | |
-| price | Number | Required |
-| category | String | `Indian`, `Italian`, `Healthy` or `Desserts` |
-| image | String | Image URL |
-| isAvailable | Boolean | Default: true |
-| createdAt | Date | |
+| Method | Endpoint         | Description           |
+| ------ | ---------------- | --------------------- |
+| GET    | `/api/foods`     | Retrieve food items   |
+| GET    | `/api/foods/:id` | Retrieve food details |
+| POST   | `/api/foods`     | Add a food item       |
+| PATCH  | `/api/foods/:id` | Update a food item    |
+| DELETE | `/api/foods/:id` | Delete a food item    |
 
-### C. Cart
+### Cart APIs
 
-| Field | Type | Notes |
-|---|---|---|
-| userId | ObjectId | Reference to User |
-| items | Array | Each item: `foodId`, `quantity`, `price` |
-| totalAmount | Number | |
-| updatedAt | Date | |
+| Method | Endpoint            | Description            |
+| ------ | ------------------- | ---------------------- |
+| GET    | `/api/cart`         | Retrieve customer cart |
+| POST   | `/api/cart`         | Add an item            |
+| PATCH  | `/api/cart/:itemId` | Update item quantity   |
+| DELETE | `/api/cart/:itemId` | Remove an item         |
 
-### D. Order
+### Order APIs
 
-| Field | Type | Notes |
-|---|---|---|
-| userId | ObjectId | Reference to User |
-| items | Array | Each item: `foodId`, `quantity`, `price` |
-| deliveryAddress | String | |
-| totalAmount | Number | |
-| paymentStatus | String | `Pending`, `Paid` or `Failed` |
-| orderStatus | String | `Placed`, `Confirmed`, `Preparing`, `Out for Delivery`, `Delivered` or `Cancelled` |
-| deliveryPartnerId | ObjectId | Reference to DeliveryPartner |
-| createdAt | Date | |
+| Method | Endpoint                 | Description              |
+| ------ | ------------------------ | ------------------------ |
+| POST   | `/api/orders`            | Place an order           |
+| GET    | `/api/orders`            | Retrieve customer orders |
+| GET    | `/api/orders/:id`        | Retrieve order details   |
+| PATCH  | `/api/orders/:id/status` | Update order status      |
+| PATCH  | `/api/orders/:id/assign` | Assign delivery partner  |
 
-### E. Delivery Partner
+### Delivery APIs
 
-| Field | Type | Notes |
-|---|---|---|
-| userId | ObjectId | Reference to User (role `delivery`) |
-| isAvailable | Boolean | |
-| assignedOrders | Array | References to Order |
-| contactNumber | String | |
+| Method | Endpoint                   | Description                  |
+| ------ | -------------------------- | ---------------------------- |
+| GET    | `/api/delivery/orders`     | Retrieve assigned deliveries |
+| PATCH  | `/api/delivery/orders/:id` | Update delivery information  |
 
-### F. OTP
+### Admin APIs
 
-Temporary records used for password recovery.
+| Method | Endpoint               | Description             |
+| ------ | ---------------------- | ----------------------- |
+| GET    | `/api/admin/users`     | Retrieve users          |
+| PATCH  | `/api/admin/users/:id` | Update user information |
+| GET    | `/api/admin/orders`    | Retrieve all orders     |
 
-| Field | Type | Notes |
-|---|---|---|
-| email | String | Account requesting the reset |
-| otpHash | String | OTP stored as a hash, never in plain text |
-| expiresAt | Date | Record is deleted automatically after expiry (TTL index) |
-
-### Relationships
-
-- One customer can place many orders.
-- One customer has one active cart.
-- One cart and one order each contain many food items.
-- One delivery partner can handle many assigned orders.
-
-### Entity Relationship Diagram (ER Diagram)
-
-```mermaid
-erDiagram
-    USER ||--o| CART : has
-    USER ||--o{ ORDER : places
-    USER ||--o| DELIVERY_PARTNER : associated_with
-    DELIVERY_PARTNER ||--o{ ORDER : handles
-    USER ||--o{ OTP : requests
-
-    CART ||--|{ CART_ITEM : contains
-    FOOD ||--o{ CART_ITEM : included_in
-
-    ORDER ||--|{ ORDER_ITEM : contains
-    FOOD ||--o{ ORDER_ITEM : ordered_in
-
-    USER {
-        ObjectId _id
-        String name
-        String email
-        String password
-        String role
-    }
-
-    FOOD {
-        ObjectId _id
-        String name
-        Number price
-        String category
-        String image
-    }
-
-    CART {
-        ObjectId _id
-        ObjectId userId
-        Number totalAmount
-    }
-
-    ORDER {
-        ObjectId _id
-        ObjectId userId
-        ObjectId deliveryPartnerId
-        Number totalAmount
-        String orderStatus
-        String paymentStatus
-    }
-
-    DELIVERY_PARTNER {
-        ObjectId _id
-        ObjectId userId
-        Boolean isAvailable
-    }
-
-    OTP {
-        ObjectId _id
-        String email
-        String otpHash
-        Date expiresAt
-    }
-```
+**Note:** The API tables describe the planned API design. Endpoints should only be marked implemented after they have been developed and tested.
 
 ---
 
-## 5. Backend API Routes
+## 📸 Application Screens
 
-All routes are prefixed with `/api`. The backend currently runs on port 3000.
+Screenshots of the application will be added here as development progresses.
 
-### A. Authentication
-
-| Method | Endpoint | Purpose | Access | Status |
-|---|---|---|---|---|
-| POST | /api/auth/signup | Register a new user | Public | Built |
-| POST | /api/auth/login | Authenticate and issue a JWT | Public | In progress |
-| POST | /api/auth/forgot-password | Generate and email an OTP | Public | Planned |
-| POST | /api/auth/verify-otp | Verify the OTP | Public | Planned |
-| POST | /api/auth/reset-password | Set a new password | Public | Planned |
-
-### B. Food
-
-| Method | Endpoint | Purpose | Access | Status |
-|---|---|---|---|---|
-| GET | /api/foods | List foods. Supports `?search=` and `?category=` | Public | Planned |
-| GET | /api/foods/:id | Get food details | Public | Planned |
-| POST | /api/foods | Add a food item | Admin | Planned |
-| PUT | /api/foods/:id | Update a food item | Admin | Planned |
-| DELETE | /api/foods/:id | Delete a food item | Admin | Planned |
-
-Example: `GET /api/foods?search=pasta&category=Italian`
-
-### C. Cart
-
-| Method | Endpoint | Purpose | Access | Status |
-|---|---|---|---|---|
-| GET | /api/cart | Get the customer's cart | Customer | Planned |
-| POST | /api/cart | Add an item | Customer | Planned |
-| PUT | /api/cart/:itemId | Update item quantity | Customer | Planned |
-| DELETE | /api/cart/:itemId | Remove an item | Customer | Planned |
-
-### D. Orders
-
-| Method | Endpoint | Purpose | Access | Status |
-|---|---|---|---|---|
-| POST | /api/orders | Place an order | Customer | Planned |
-| GET | /api/orders | List the customer's orders | Customer | Planned |
-| GET | /api/orders/:id | Get order details | Customer, Admin | Planned |
-| PUT | /api/orders/:id/status | Update order status | Admin, Delivery | Planned |
-| PUT | /api/orders/:id/assign | Assign a delivery partner | Admin | Planned |
-
-### E. Delivery
-
-| Method | Endpoint | Purpose | Access | Status |
-|---|---|---|---|---|
-| GET | /api/delivery/orders | Get assigned deliveries | Delivery | Planned |
-| PUT | /api/delivery/orders/:id | Update delivery status | Delivery | Planned |
-
-### F. Admin
-
-| Method | Endpoint | Purpose | Access | Status |
-|---|---|---|---|---|
-| GET | /api/admin/users | List all users | Admin | Planned |
-| PUT | /api/admin/users/:id | Update a user's role or status | Admin | Planned |
-| GET | /api/admin/orders | List all orders | Admin | Planned |
-
-All protected routes require a valid JWT and the appropriate role.
-
-### Middleware
-
-| File | Purpose |
-|---|---|
-| authMiddleware.js | Verifies the JWT and attaches the user to the request |
-| roleMiddleware.js | Restricts a route to specific roles (admin, delivery) |
+| Screen             | Preview     |
+| ------------------ | ----------- |
+| Welcome Page       | Coming Soon |
+| Signup Page        | Coming Soon |
+| Login Page         | Coming Soon |
+| Forgot Password    | Coming Soon |
+| Food Menu          | Coming Soon |
+| Customer Dashboard | Coming Soon |
 
 ---
 
-## 6. Frontend Screens
-
-| # | Screen | Route | Main features | Status |
-|---|---|---|---|---|
-| 1 | Welcome | `/` | Branding, navigation, food category carousel, Explore Menu, Get Started | Built |
-| 2 | Signup | `/signup` | Name, email, password, confirm password, visibility toggle, validation, server error messages | Built, connected to API |
-| 3 | Login | `/login` | Email, password, visibility toggle, forgot password link | Built, API integration in progress |
-| 4 | Forgot Password | `/forgot-password` | Three steps: email, OTP verification, new password | UI built, backend pending |
-| 5 | Home | `/home` | Hero section, today's deals, customer favourites, browse by cuisine, reviews | Placeholder |
-| 6 | Menu | `/menu` | Categories, food cards, search, filters, Add to Cart | Planned |
-| 7 | Food Details | `/menu/:id` | Image, description, price, quantity, Add to Cart | Planned |
-| 8 | Cart | `/cart` | Items, quantity management, remove, total, checkout | Planned |
-| 9 | Checkout | `/checkout` | Delivery address, order summary, payment option, Place Order | Planned |
-| 10 | Order History | `/orders` | Previous orders, details, status | Planned |
-| 11 | Admin Dashboard | `/admin` | Manage food, orders, users and delivery assignment | Planned |
-| 12 | Delivery Dashboard | `/delivery` | Assigned orders, customer details, status updates, verification | Planned |
-
----
-
-## 7. Security Considerations
-
-- Passwords are hashed with bcrypt and never stored or returned in plain text.
-- JWT-based authentication with a 7-day expiry.
-- Role-based authorization through middleware.
-- Server-side input validation in addition to frontend validation.
-- Unique email constraint at both the application and database level.
-- OTPs are generated on the server, stored hashed and expire after a short time.
-- Login errors are generic ("Invalid email or password") so that registered emails cannot be discovered.
-- Secrets (database URI, JWT secret) are stored in environment variables and excluded from version control.
-- CORS is restricted to the frontend origin.
-
----
-
-## 8. Folder Structure
+## 📁 Project Structure
 
 ```text
-Foodie/
+SWYNEX-Foodiee/
+│
 ├── Backend/
-│   ├── src/
-│   │   ├── app.js              # Express app, CORS, JSON parsing, route mounting
-│   │   ├── db/
-│   │   │   └── db.js           # MongoDB connection
-│   │   ├── models/
-│   │   │   ├── user.js
-│   │   │   ├── food.js         (planned)
-│   │   │   ├── cart.js         (planned)
-│   │   │   ├── order.js        (planned)
-│   │   │   ├── deliveryPartner.js (planned)
-│   │   │   └── otp.js          (planned)
-│   │   ├── controllers/
-│   │   │   └── authController.js
-│   │   ├── routes/
-│   │   │   └── authRoutes.js
-│   │   └── middleware/         (planned: authMiddleware.js, roleMiddleware.js)
-│   ├── server.js               # Entry point: loads env, connects DB, starts server
-│   ├── .env                    # Not committed
-│   └── .env.example
+│   ├── config/
+│   │   └── db.js
+│   ├── models/
+│   ├── controllers/
+│   ├── routes/
+│   ├── middleware/
+│   ├── server.js
+│   ├── .env.example
+│   └── package.json
 │
 ├── Frontend/
-│   └── src/
-│       ├── assets/
-│       ├── component/
-│       ├── Pages/
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── index.css
+│   ├── src/
+│   │   ├── assets/
+│   │   │   └── WelcomeImages/
+│   │   ├── component/
+│   │   ├── Pages/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── index.html
 │
-├── docs/
-│   └── PROJECT_ARCHITECTURE.md
+├── .gitignore
 └── README.md
 ```
 
+*The structure above represents the main project directories. Add additional files and folders as they are implemented.*
+
 ---
 
-## 9. Setup and Running Locally
+## ⚙️ Installation and Setup
 
-**Prerequisites:** Node.js and a MongoDB database (local or MongoDB Atlas).
+### Prerequisites
 
-**Backend**
+Make sure you have installed:
+
+- Node.js
+- npm
+- MongoDB or MongoDB Atlas account
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Deepanshi940666/SWYNEX-Foodiee.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd SWYNEX-Foodiee
+```
+
+### 3. Setup Backend
 
 ```bash
 cd Backend
 npm install
-# create a .env file (see .env.example):
-#   PORT=3000
-#   MONGO_URI=<your MongoDB connection string>
-#   JWT_SECRET=<a long random string>
-npm run dev
 ```
 
-**Frontend**
+Create a `.env` file using `.env.example` as a reference.
+
+Start the backend:
+
+```bash
+npx nodemon server.js
+```
+
+### 4. Setup Frontend
+
+Open another terminal:
 
 ```bash
 cd Frontend
@@ -417,37 +395,111 @@ npm install
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173` and the backend at `http://localhost:3000`.
+### 5. Open the Application
+
+Frontend:
+
+```text
+http://localhost:5173
+```
+
+Backend:
+
+```text
+http://localhost:3000
+```
+
+*The commands assume the corresponding npm scripts and default development ports are configured in the project.*
 
 ---
 
-## 10. Current Development Status
+## 🔐 Environment Variables
 
-| Area | Status |
-|---|---|
-| Project structure, design system and React Router | Complete |
-| Welcome page and navbar | Complete |
-| Signup page and Signup API (validation, duplicate check, hashing) | Complete |
-| Login page | UI complete, API integration in progress |
-| Login API (bcrypt comparison, JWT) | In progress |
-| Forgot password flow | Frontend UI built; backend OTP flow planned |
-| Home page | Placeholder; design planned |
-| Menu, cart, orders, admin and delivery modules | Planned |
+Create a `.env` file inside the Backend directory.
+
+Example:
+
+```env
+PORT=3000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+```
+
+Configure additional email-related environment variables if OTP email delivery is enabled.
+
+**Important:** Never commit actual `.env` files, database credentials, JWT secrets or email passwords to GitHub.
 
 ---
 
-## 11. Future Enhancements
+## 🛡️ Security Considerations
+
+FoodieHub incorporates the following security practices into its design:
+
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Role-based authorization for protected operations.
+- Server-side input validation.
+- Unique email validation.
+- OTP expiry and hashed OTP storage.
+- Environment variables for sensitive configuration.
+- Restricted CORS configuration.
+- Generic authentication error messages.
+
+Security controls should be tested before deployment.
+
+---
+
+## 📊 Development Progress
+
+FoodieHub is being developed incrementally.
+
+| Module                      | Development Status |
+| --------------------------- | ------------------ |
+| Project architecture        | Completed          |
+| Frontend setup and routing  | Completed          |
+| Welcome page and navigation | Completed          |
+| Signup interface            | Completed          |
+| Signup backend              | Implemented        |
+| Login interface             | Implemented        |
+| Login backend integration   | In progress        |
+| Forgot password interface   | Implemented        |
+| OTP verification backend    | In progress        |
+| Food browsing               | Planned            |
+| Cart management             | Planned            |
+| Order management            | Planned            |
+| Admin dashboard             | Planned            |
+| Delivery dashboard          | Planned            |
+| Deployment                  | Planned            |
+
+*Update this table whenever implementation or testing status changes.*
+
+---
+
+## 🚀 Future Enhancements
 
 - Online payment gateway integration.
-- OTP-based delivery verification.
 - Live order tracking.
-- Food recommendations and search autocomplete.
-- Promotional offers and seasonal categories.
+- OTP-based delivery verification.
+- Search autocomplete.
+- Food recommendations.
+- Seasonal food collections and promotional offers.
 - Improved mobile responsiveness.
-- Deployment (frontend and backend) with environment-based configuration.
+- Production deployment.
 
 ---
 
-## 12. Conclusion
+## 👩‍💻 Author
 
-FoodieHub separates frontend presentation, backend business logic and database management, which supports maintainability and future scalability. Development proceeds incrementally: authentication first, followed by menu, cart and order APIs, then administrative and delivery features, testing and deployment.
+**Deepanshi Gupta**
+
+B.Tech Computer Science and Engineering
+
+- GitHub: [Deepanshi940666](https://github.com/Deepanshi940666)
+- Project: [SWYNEX-Foodiee](https://github.com/Deepanshi940666/SWYNEX-Foodiee)
+
+---
+
+## 📄 License
+
+This project is developed as part of the SWYNEX Technologies Full Stack Developer Internship.
+
