@@ -1,0 +1,256 @@
+
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import "../component/Home.css";
+
+import Indian from "../assets/WelcomeImages/Indian.png";
+import Italian from "../assets/WelcomeImages/Italian.png";
+import Healthy from "../assets/WelcomeImages/Healthy.png";
+import Desserts from "../assets/WelcomeImages/cake.png";
+
+const categories = [
+  {
+    name: "Indian",
+    image: Indian,
+    description: "Rich flavours & traditional delights",
+  },
+  {
+    name: "Italian",
+    image: Italian,
+    description: "Pasta, pizza & more",
+  },
+  {
+    name: "Healthy",
+    image: Healthy,
+    description: "Fresh and nutritious meals",
+  },
+  {
+    name: "Desserts",
+    image: Desserts,
+    description: "Sweet moments, every time",
+  },
+];
+
+const popularItems = [
+  {
+    name: "Paneer Specials",
+    category: "Indian",
+    emoji: "🍛",
+    price: "Explore menu",
+  },
+  {
+    name: "Italian Delights",
+    category: "Italian",
+    emoji: "🍝",
+    price: "Explore menu",
+  },
+  {
+    name: "Healthy Bowls",
+    category: "Healthy",
+    emoji: "🥗",
+    price: "Explore menu",
+  },
+  {
+    name: "Sweet Treats",
+    category: "Desserts",
+    emoji: "🍰",
+    price: "Explore menu",
+  },
+];
+
+const Home = () => {
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    if (search.trim()) {
+      navigate(`/menu?search=${encodeURIComponent(search.trim())}`);
+    }
+  };
+
+  return (
+    <div className="HomePage">
+
+      {/* Search and Greeting */}
+      <section className="HomeTop">
+
+        <div className="HomeGreeting">
+          <span className="WelcomeLabel">GOOD FOOD. GOOD MOOD.</span>
+          <h1>What are you craving today?</h1>
+          <p>Discover something delicious and make your day special.</p>
+        </div>
+
+        <form className="HomeSearch" onSubmit={handleSearch}>
+          <span className="SearchIcon">⌕</span>
+
+          <input
+            type="text"
+            placeholder="Search for dishes, cuisines..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+          <button type="submit">Search</button>
+        </form>
+
+      </section>
+
+      {/* Hero Section */}
+      <section className="HomeHero">
+
+        <div className="HomeHeroContent">
+          <span className="HeroBadge">YOUR FOOD JOURNEY STARTS HERE</span>
+
+          <h2>
+            Good Food,
+            <br />
+            Great <span>Moments.</span>
+          </h2>
+
+          <p>
+            From your favourite comfort food to exciting new flavours,
+            discover meals that make every moment delicious.
+          </p>
+
+          <Link to="/menu" className="HomeExploreBtn">
+            Explore Menu <span>→</span>
+          </Link>
+        </div>
+
+        <div className="HomeHeroVisual">
+          <div className="HeroImageCircle">
+            <img src={Indian} alt="Delicious Indian food" />
+          </div>
+
+          <div className="HeroFloatingCard">
+            <span>✿</span>
+            <div>
+              <strong>Made for your cravings</strong>
+              <small>Something delicious awaits!</small>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      {/* Categories */}
+      <section className="HomeCategories">
+
+        <div className="HomeSectionHeading">
+          <div>
+            <span className="SectionLabel">EXPLORE YOUR TASTE</span>
+            <h2>Browse Categories</h2>
+            <p>Find your favourite flavours in every category.</p>
+          </div>
+
+          <Link to="/menu" className="ViewAll">
+            View All →
+          </Link>
+        </div>
+
+        <div className="CategoryGrid">
+
+          {categories.map((category) => (
+            <Link
+              to={`/menu?category=${encodeURIComponent(category.name)}`}
+              className="HomeCategoryCard"
+              key={category.name}
+            >
+              <div className="HomeCategoryImage">
+                <img src={category.image} alt={category.name} />
+              </div>
+
+              <div className="HomeCategoryInfo">
+                <h3>{category.name}</h3>
+                <p>{category.description}</p>
+                <span>Explore →</span>
+              </div>
+            </Link>
+          ))}
+
+        </div>
+      </section>
+
+      {/* Seasonal Specials */}
+      <section className="SeasonalSection">
+
+        <div className="SeasonalContent">
+          <span className="SectionLabel">A LITTLE SOMETHING SPECIAL</span>
+
+          <h2>
+            Celebrate Every Season
+            <br />
+            With Something Delicious.
+          </h2>
+
+          <p>
+            Discover exclusive seasonal treats, refreshing flavours
+            and special dishes made for the moment.
+          </p>
+
+          <Link to="/seasonal-specials" className="SeasonalBtn">
+            Explore Specials →
+          </Link>
+        </div>
+
+        <div className="SeasonalVisual">
+          <img src={Desserts} alt="Seasonal sweet treats" />
+          <span className="SeasonalDecoration">✿</span>
+        </div>
+
+      </section>
+
+      {/* Popular Categories */}
+      <section className="PopularSection">
+
+        <div className="HomeSectionHeading">
+          <div>
+            <span className="SectionLabel">SOMETHING DELICIOUS</span>
+            <h2>Popular Picks</h2>
+            <p>Explore delicious options from our favourite cuisines.</p>
+          </div>
+
+          <Link to="/menu" className="ViewAll">
+            View Menu →
+          </Link>
+        </div>
+
+        <div className="PopularGrid">
+
+          {popularItems.map((item) => (
+            <Link
+              to={`/menu?category=${encodeURIComponent(item.category)}`}
+              className="PopularCard"
+              key={item.name}
+            >
+              <div className="PopularEmoji">{item.emoji}</div>
+
+              <div className="PopularInfo">
+                <span>{item.category}</span>
+                <h3>{item.name}</h3>
+                <p>{item.price} →</p>
+              </div>
+            </Link>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="HomeBottom">
+        <h2>Hungry? Let's make it delicious!</h2>
+        <p>Your next favourite meal is just a click away.</p>
+
+        <Link to="/menu" className="BottomExploreBtn">
+          Order Something Yummy →
+        </Link>
+      </section>
+
+    </div>
+  );
+};
+
+export default Home;
