@@ -1,5 +1,5 @@
 
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import "../component/Welcome.css";
 import { useState, useEffect } from "react";
 
@@ -44,7 +44,7 @@ const slides = [
   },
 ];
 
-const Welcome = () => {
+const Welcome = ({ isLoggedIn }) => {
   const [activeSlide, setActiveSlide] = useState(0);
 
   // Automatic carousel
@@ -56,26 +56,21 @@ const Welcome = () => {
     return () => clearInterval(timer);
   }, []);
 
+  // Redirect logged-in users to Home
+  if (isLoggedIn) {
+    return <Navigate to="/home" replace />;
+  }
+
   return (
     <div className="Welcome">
-
-      {/* Navbar */}
-      {/* <Nav /> */}
-
-      {/* Hero Section */}
       <section
         className="Hero"
         style={{
           backgroundColor: slides[activeSlide].background,
         }}
       >
-
-        {/* Left Side - Content */}
         <div className="HeroContent">
-
-          <span className="Tagline">
-            GOOD FOOD. GOOD MOOD.
-          </span>
+          <span className="Tagline">GOOD FOOD. GOOD MOOD.</span>
 
           <h1 key={`heading-${activeSlide}`}>
             {slides[activeSlide].heading}
@@ -86,7 +81,6 @@ const Welcome = () => {
           </p>
 
           <div className="AllBtn">
-
             <Link to="/menu" className="ExploreBtn">
               Explore Menu
             </Link>
@@ -94,27 +88,19 @@ const Welcome = () => {
             <Link to="/signup" className="GetStartedBtn">
               Get Started
             </Link>
-
           </div>
         </div>
 
-        {/* Right Side - Food Visual */}
         <div className="HeroVisual">
-
-          {/* Main Food Image */}
           <div className="FoodImage">
-
             <img
               key={activeSlide}
               src={slides[activeSlide].image}
               alt={slides[activeSlide].category}
             />
-
           </div>
 
-          {/* Food Category Thumbnails */}
           <div className="FoodCategories">
-
             {slides.map((slide, index) => (
               <button
                 key={slide.category}
@@ -125,16 +111,11 @@ const Welcome = () => {
                 aria-label={`Show ${slide.category} food`}
                 aria-pressed={activeSlide === index}
               >
-                <img
-                  src={slide.image}
-                  alt=""
-                />
+                <img src={slide.image} alt="" />
               </button>
             ))}
-
           </div>
         </div>
-
       </section>
     </div>
   );

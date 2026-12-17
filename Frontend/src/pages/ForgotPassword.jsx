@@ -3,77 +3,79 @@ import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import "../component/Login.css";
 
+const API = "http://localhost:3000/api/auth";
+
+const post = async (path, body) => {
+  const res = await fetch(`${API}/${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message);
+  return data;
+};
+
 function ForgotPassword() {
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
-  const [generatedOtp, setGeneratedOtp] = useState("");
+  const [resetToken, setResetToken] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
-  // 6 digit random OTP banata hai (demo ke liye)
-  const createOtp = () => {
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    setGeneratedOtp(code);
-    console.log("Demo OTP:", code); // backend aane par email se jayega
+  // loading और error एक ही जगह संभालने के लिए
+  const run = async (action) => {
+    setError("");
+    setSuccess("");
+    setLoading(true);
+    try {
+      await action();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  // STEP 1: email -> OTP bhejo
-  const handleSendOtp = () => {
-    createOtp();
-    setError("");
-    setSuccess(`OTP ${email} par bhej diya gaya hai.`);
+  const sendOtp = async () => {
+    const data = await post("forgot-password", { email });
+    setOtp("");
+    setSuccess(data.message);
     setStep(2);
   };
 
-  // STEP 2: OTP check karo
-  const handleVerifyOtp = () => {
-    if (otp.length !== 6) {
-      setError("Please enter the 6 digit OTP!");
-      return;
-    }
-    if (otp !== generatedOtp) {
-      setError("Invalid OTP! Please try again.");
-      return;
-    }
-    setError("");
+  const verifyOtp = async () => {
+    const data = await post("verify-otp", { email, otp });
+    setResetToken(data.resetToken);
     setSuccess("OTP verified successfully!");
     setStep(3);
   };
 
-  // STEP 3: naya password
-  const handleResetPassword = () => {
+  const resetPassword = async () => {
     if (newPassword.length < 8) {
-      setError("Password must contain at least 8 characters!");
-      return;
+      throw new Error("Password must contain at least 8 characters!");
     }
-    if (newPassword !== confirmPassword) {
-      setError("Passwords do not match!");
-      return;
-    }
-    setError("");
+    await post("reset-password", {
+      resetToken,
+      password: newPassword,
+      confirmPassword,
+    });
     setSuccess("Password updated! Redirecting to login...");
     setTimeout(() => navigate("/login"), 1500);
   };
 
-  const handleResend = () => {
-    createOtp();
-    setOtp("");
-    setError("");
-    setSuccess("Naya OTP bhej diya gaya hai.");
-  };
-
-  // Form submit hone par current step ka function chalega
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (step === 1) handleSendOtp();
-    else if (step === 2) handleVerifyOtp();
-    else handleResetPassword();
+    if (step === 1) run(sendOtp);
+    else if (step === 2) run(verifyOtp);
+    else run(resetPassword);
   };
 
   return (
@@ -86,12 +88,9 @@ function ForgotPassword() {
           {step === 3 && "Set New Password"}
         </h2>
 
-        {/* ---------- STEP 1 ---------- */}
         {step === 1 && (
           <>
-            <p className="LoginSub">
-              Apna registered email daalo, hum OTP bhejenge.
-            </p>
+            <p className="LoginSub">Apna registered email daalo, hum OTP bhejenge.</p>
             <input
               type="email"
               placeholder="Email Address"
@@ -99,11 +98,12 @@ function ForgotPassword() {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <button type="submit" className="submitbtn">Send OTP</button>
+            <button type="submit" className="submitbtn" disabled={loading}>
+              {loading ? "Please wait..." : "Send OTP"}
+            </button>
           </>
         )}
 
-        {/* ---------- STEP 2 ---------- */}
         {step === 2 && (
           <>
             <input
@@ -116,14 +116,15 @@ function ForgotPassword() {
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
               required
             />
-            <button type="submit" className="submitbtn">Verify OTP</button>
-            <button type="button" className="LinkBtn" onClick={handleResend}>
+            <button type="submit" className="submitbtn" disabled={loading}>
+              {loading ? "Please wait..." : "Verify OTP"}
+            </button>
+            <button type="button" className="LinkBtn" onClick={() => run(sendOtp)} disabled={loading}>
               Resend OTP
             </button>
           </>
         )}
 
-        {/* ---------- STEP 3 ---------- */}
         {step === 3 && (
           <>
             <div className="PasswordBox">
@@ -134,15 +135,10 @@ function ForgotPassword() {
                 onChange={(e) => setNewPassword(e.target.value)}
                 required
               />
-              <button
-                type="button"
-                className="EyeButton"
-                onClick={() => setShowPassword(!showPassword)}
-              >
+              <button type="button" className="EyeButton" onClick={() => setShowPassword(!showPassword)}>
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
-
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Confirm New Password"
@@ -150,7 +146,9 @@ function ForgotPassword() {
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
             />
-            <button type="submit" className="submitbtn">Update Password</button>
+            <button type="submit" className="submitbtn" disabled={loading}>
+              {loading ? "Please wait..." : "Update Password"}
+            </button>
           </>
         )}
 

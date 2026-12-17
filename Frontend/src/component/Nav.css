@@ -1,68 +1,104 @@
 
-/* Navbar */
-
 .Navbar {
   width: 100%;
-  padding: 20px 8%;
+  min-height: 85px;
+  padding: 16px 7%;
   box-sizing: border-box;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  background-color: #FFFDF7;
+  background-color: #fffdf7;
   position: relative;
-  z-index: 10;
+  z-index: 100;
+  box-shadow: 0 3px 18px rgba(73, 38, 56, 0.06);
 }
-
-/* Website Logo */
 
 .logo {
+  flex-shrink: 0;
+}
+
+.LogoLink {
   color: #492638;
-  font-size: 28px;
+  font-size: 29px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: -1px;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-.logo span {
-  color: #000000;
+.LogoLink span {
+  color: #c76b83;
 }
 
-/* Navbar Buttons */
+.LogoLink:hover {
+  color: #c76b83;
+}
+
+.NavLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.NavLinks a {
+  position: relative;
+  color: #492638;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+}
+
+.NavLinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #c76b83;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.NavLinks a:hover {
+  color: #c76b83;
+}
+
+.NavLinks a:hover::after {
+  width: 100%;
+}
 
 .NavbarBtn {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .NavbarBtn a {
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 600;
-
-  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 25px;
   border-radius: 30px;
-
   transition: all 0.3s ease;
 }
 
-/* Signup Button */
-
 .Signup {
   background-color: #492638;
-  color: #FFFFFF;
+  color: #ffffff;
   border: 2px solid #492638;
 }
 
 .Signup:hover {
-  background-color: #FF6B35;
-  border-color: #FF6B35;
-  transform: translateY(-3px);
+  background-color: #c76b83;
+  border-color: #c76b83;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(199, 107, 131, 0.2);
 }
-
-/* Login Button */
 
 .Login {
   color: #492638;
@@ -72,44 +108,189 @@
 
 .Login:hover {
   background-color: #492638;
-  color: #FFFFFF;
-  transform: translateY(-3px);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
-/* Responsive Navbar */
+.ProfileBox {
+  position: relative;
+}
 
-@media (max-width: 600px) {
+.ProfileBtn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 21px;
+  background-color: #492638;
+  color: #ffffff;
+  border: 2px solid #492638;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
 
+.ProfileBtn:hover {
+  background-color: #c76b83;
+  border-color: #c76b83;
+  box-shadow: 0 5px 14px rgba(199, 107, 131, 0.2);
+}
+
+.ProfileMenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 230px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  background-color: #fffdf7;
+  border: 1px solid rgba(73, 38, 56, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(73, 38, 56, 0.14);
+  z-index: 200;
+  animation: dropdownShow 0.25s ease;
+}
+
+@keyframes dropdownShow {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ProfileMenu a,
+.ProfileMenu button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  color: #492638;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ProfileMenu a:hover {
+  color: #c76b83;
+  background-color: #f9e9ed;
+  padding-left: 19px;
+}
+
+.ProfileMenu button {
+  color: #c04458;
+  border-top: 1px solid #eee5df;
+  border-radius: 0 0 8px 8px;
+  margin-top: 5px;
+}
+
+.ProfileMenu button:hover {
+  background-color: #f9e9ed;
+  color: #a52f46;
+}
+
+@media (max-width: 1050px) {
   .Navbar {
-    padding: 16px 5%;
+    padding: 16px 4%;
   }
 
-  .logo {
-    font-size: 23px;
+  .NavLinks {
+    gap: 17px;
   }
 
-  .NavbarBtn {
-    gap: 10px;
+  .NavLinks a {
+    font-size: 13px;
+  }
+
+  .LogoLink {
+    font-size: 25px;
   }
 
   .NavbarBtn a {
-    padding: 8px 14px;
-    font-size: 13px;
+    padding: 10px 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .Navbar {
+    min-height: 75px;
+    padding: 14px 5%;
+  }
+
+  .LogoLink {
+    font-size: 24px;
+  }
+
+  .NavLinks {
+    gap: 12px;
+  }
+
+  .NavLinks a {
+    font-size: 11px;
+  }
+
+  .NavbarBtn {
+    gap: 8px;
+  }
+
+  .NavbarBtn a {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .ProfileBtn {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .Navbar {
+    padding: 13px 4%;
+    min-height: 68px;
+  }
+
+  .LogoLink {
+    font-size: 21px;
+  }
+
+  .NavLinks {
+    display: none;
+  }
+
+  .NavbarBtn {
+    gap: 7px;
+  }
+
+  .NavbarBtn a {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .ProfileMenu {
+    width: 210px;
   }
 }
 
 @media (max-width: 360px) {
-
-  .logo {
-    font-size: 20px;
-  }
-
-  .NavbarBtn {
-    gap: 6px;
+  .LogoLink {
+    font-size: 19px;
   }
 
   .NavbarBtn a {
-    padding: 7px 10px;
-    font-size: 12px;
+    padding: 7px 9px;
+    font-size: 10px;
   }
 }
