@@ -3,30 +3,30 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../component/Home.css";
 
-import Indian from "../assets/WelcomeImages/Indian.png";
-import Italian from "../assets/WelcomeImages/Italian.png";
-import Healthy from "../assets/WelcomeImages/Healthy.png";
-import Desserts from "../assets/WelcomeImages/cake.png";
+// import Indian from "../assets/WelcomeImages/Indian.png";
+// import Italian from "../assets/WelcomeImages/Italian.png";
+// import Healthy from "../assets/WelcomeImages/Healthy.png";
+import Seasonal from "../assets/WelcomeImages/Seasonal.png";
 
 const categories = [
   {
     name: "Indian",
-    image: Indian,
+    image: "https://i.pinimg.com/736x/5a/7f/f4/5a7ff440adf3bcfe5dd27efcc26f4ff7.jpg",
     description: "Rich flavours & traditional delights",
   },
   {
     name: "Italian",
-    image: Italian,
+    image: "https://i.pinimg.com/1200x/ef/3a/43/ef3a437e2d45bf192498ded31c0aee66.jpg",
     description: "Pasta, pizza & more",
   },
   {
     name: "Healthy",
-    image: Healthy,
+    image: "https://i.pinimg.com/1200x/e2/df/47/e2df47129bae1eddef0560f3382e65df.jpg",
     description: "Fresh and nutritious meals",
   },
   {
     name: "Desserts",
-    image: Desserts,
+    image: "https://i.pinimg.com/1200x/16/e4/dc/16e4dc837c0b961dc0de6272340f89fc.jpg",
     description: "Sweet moments, every time",
   },
 ];
@@ -121,7 +121,7 @@ const Home = () => {
 
         <div className="HomeHeroVisual">
           <div className="HeroImageCircle">
-            <img src={Indian} alt="Delicious Indian food" />
+            <img src={"https://i.pinimg.com/736x/7d/70/9e/7d709e587224ad10c33bf797de256216.jpg"} alt="Delicious Indian food" />
           </div>
 
           <div className="HeroFloatingCard">
@@ -196,7 +196,7 @@ const Home = () => {
         </div>
 
         <div className="SeasonalVisual">
-          <img src={Desserts} alt="Seasonal sweet treats" />
+          <img src={Seasonal} alt="Seasonal sweet treats" />
           <span className="SeasonalDecoration">✿</span>
         </div>
 
