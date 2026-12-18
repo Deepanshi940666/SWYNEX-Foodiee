@@ -9,6 +9,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Categories from "./pages/Categories";
+import Indian from "./pages/Indian";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
@@ -34,6 +35,7 @@ const App = () => {
         <Route path="/home" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/categories" element={<Categories />} />
+        <Route path="/indian" element={<Indian/>}/>
       </Routes>
     </div>
   );

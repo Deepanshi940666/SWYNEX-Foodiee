@@ -1,0 +1,139 @@
+
+.IndianPage {
+  min-height: 100vh;
+  padding: 55px 8%;
+  background-color: #fffdf7;
+}
+
+.IndianHeader {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.IndianHeader p {
+  color: #ff6b35;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.IndianHeader h1 {
+  color: #492638;
+  font-size: 40px;
+  margin: 15px 0;
+}
+
+.IndianHeader span {
+  color: #786b70;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.IndianMenuTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.IndianMenuTop h2 {
+  color: #492638;
+  font-size: 25px;
+}
+
+.IndianMenuTop span {
+  color: #786b70;
+  font-size: 14px;
+}
+
+.IndianGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.IndianCard {
+  background-color: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(73, 38, 56, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.IndianCard:hover {
+  transform: translateY(-6px);
+}
+
+.IndianDishImage {
+  height: 200px;
+  overflow: hidden;
+}
+
+.IndianDishImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.IndianDishInfo {
+  padding: 18px;
+}
+
+.IndianDishInfo h3 {
+  color: #492638;
+  font-size: 18px;
+  margin-bottom: 9px;
+}
+
+.IndianDishInfo p {
+  color: #786b70;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.IndianDishBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.IndianDishBottom strong {
+  color: #492638;
+  font-size: 19px;
+}
+
+.IndianDishBottom button {
+  background-color: #ff6b35;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.IndianDishBottom button:hover {
+  background-color: #e95725;
+}
+
+@media (max-width: 900px) {
+  .IndianGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .IndianPage {
+    padding: 40px 5%;
+  }
+
+  .IndianHeader h1 {
+    font-size: 29px;
+  }
+
+  .IndianGrid {
+    grid-template-columns: 1fr;
+  }
+}
