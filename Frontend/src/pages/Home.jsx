@@ -154,7 +154,7 @@ const Home = () => {
 
           {categories.map((category) => (
             <Link
-              to={`/menu?category=${encodeURIComponent(category.name)}`}
+              to={`/categories/${category.name.toLowerCase()}`}
               className="HomeCategoryCard"
               key={category.name}
             >
@@ -221,7 +221,7 @@ const Home = () => {
 
           {popularItems.map((item) => (
             <Link
-              to={`/menu?category=${encodeURIComponent(item.category)}`}
+              to={`/categories/${item.category.toLowerCase()}`}
               className="PopularCard"
               key={item.name}
             >

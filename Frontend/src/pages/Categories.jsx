@@ -1,7 +1,7 @@
-
-// import React from "react";
 import { Link } from "react-router-dom";
 import "../component/Categories.css";
+
+
 
 import Indian from "../assets/WelcomeImages/Indian.png";
 import Italian from "../assets/WelcomeImages/Italian.png";
@@ -15,6 +15,7 @@ const categories = [
     description: "Traditional flavours, endless cravings.",
     image: Indian,
     color: "#F4F482",
+    path: "/categories/indian",
   },
   {
     id: 2,
@@ -22,6 +23,7 @@ const categories = [
     description: "A little taste of Italy.",
     image: Italian,
     color: "#F4AFAB",
+    path: "/categories/italian",
   },
   {
     id: 3,
@@ -29,6 +31,7 @@ const categories = [
     description: "Fresh choices for a happy you.",
     image: Healthy,
     color: "#AB87FF",
+    path: "/categories/healthy",
   },
   {
     id: 4,
@@ -36,6 +39,7 @@ const categories = [
     description: "Save room for something sweet.",
     image: Desserts,
     color: "#FAA381",
+    path: "/categories/desserts",
   },
 ];
 
@@ -54,7 +58,7 @@ function Categories() {
       <section className="CategoriesGrid">
         {categories.map((category) => (
           <Link
-            to={`/menu?category=${encodeURIComponent(category.name)}`}
+            to={category.path}
             className="CategoryCard"
             key={category.id}
             style={{ backgroundColor: category.color }}
@@ -62,9 +66,7 @@ function Categories() {
             <div className="CategoryInfo">
               <h2>{category.name}</h2>
               <p>{category.description}</p>
-              <span className="CategoryExplore">
-                Explore Now →
-              </span>
+              <span className="CategoryExplore">Explore Now →</span>
             </div>
 
             <div className="CategoryImage">
