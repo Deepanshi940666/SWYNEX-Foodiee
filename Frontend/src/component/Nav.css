@@ -1,296 +1,234 @@
+/* =========================================
+   NAVBAR
+   Deep Space Blue  #0c2c47
+   Sunlit Clay      #e5b870
+   Blood Red        #92140c
+   Air Force Blue   #598da7
+   Light Blue       #a5c1cc
+   ========================================= */
 
 .Navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   width: 100%;
-  min-height: 85px;
-  padding: 16px 7%;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #fffdf7;
-  position: relative;
-  z-index: 100;
-  box-shadow: 0 3px 18px rgba(73, 38, 56, 0.06);
+  gap: 24px;
+  padding: 14px 6%;
+  background: #0c2c47;
+  border-bottom: 3px solid #e5b870;
+  box-shadow: 0 4px 18px rgba(12, 44, 71, 0.25);
 }
+
+/* Logo */
 
 .logo {
   flex-shrink: 0;
 }
 
 .LogoLink {
-  color: #492638;
-  font-size: 29px;
-  font-weight: 800;
-  letter-spacing: -1px;
   text-decoration: none;
-  transition: color 0.3s ease;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
 .LogoLink span {
-  color: #c76b83;
+  color: #e5b870;
 }
 
-.LogoLink:hover {
-  color: #c76b83;
-}
+/* Main links */
 
 .NavLinks {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 32px;
+  gap: 6px;
 }
 
 .NavLinks a {
   position: relative;
-  color: #492638;
+  padding: 9px 14px;
+  color: #a5c1cc;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-  padding: 8px 0;
-  transition: color 0.3s ease;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: 0.3s;
 }
 
 .NavLinks a::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
   height: 2px;
-  background-color: #c76b83;
-  border-radius: 10px;
-  transition: width 0.3s ease;
+  background: #e5b870;
+  transform: scaleX(0);
+  transition: transform 0.3s;
 }
 
 .NavLinks a:hover {
-  color: #c76b83;
+  color: #fff;
+  background: rgba(89, 141, 167, 0.2);
 }
 
 .NavLinks a:hover::after {
-  width: 100%;
+  transform: scaleX(1);
 }
+
+/* Right side buttons */
 
 .NavbarBtn {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
-.NavbarBtn a {
+.Signup,
+.Login {
+  padding: 10px 22px;
+  border-radius: 8px;
   text-decoration: none;
   font-size: 14px;
   font-weight: 700;
-  padding: 11px 25px;
-  border-radius: 30px;
-  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  transition: 0.3s;
 }
 
 .Signup {
-  background-color: #492638;
-  color: #ffffff;
-  border: 2px solid #492638;
+  color: #e5b870;
+  border-color: #e5b870;
 }
 
 .Signup:hover {
-  background-color: #c76b83;
-  border-color: #c76b83;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(199, 107, 131, 0.2);
+  background: #e5b870;
+  color: #0c2c47;
 }
 
 .Login {
-  color: #492638;
-  background-color: transparent;
-  border: 2px solid #492638;
+  background: #92140c;
+  color: #fff;
 }
 
 .Login:hover {
-  background-color: #492638;
-  color: #ffffff;
+  background: #e5b870;
+  color: #0c2c47;
   transform: translateY(-2px);
 }
+
+/* Profile dropdown */
 
 .ProfileBox {
   position: relative;
 }
 
 .ProfileBtn {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 21px;
-  background-color: #492638;
-  color: #ffffff;
-  border: 2px solid #492638;
-  border-radius: 30px;
+  padding: 10px 20px;
+  background: #e5b870;
+  color: #0c2c47;
+  border: none;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: 0.3s;
 }
 
 .ProfileBtn:hover {
-  background-color: #c76b83;
-  border-color: #c76b83;
-  box-shadow: 0 5px 14px rgba(199, 107, 131, 0.2);
+  background: #fff;
 }
 
 .ProfileMenu {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 12px);
   right: 0;
-  width: 230px;
+  min-width: 220px;
   padding: 8px;
   display: flex;
   flex-direction: column;
-  background-color: #fffdf7;
-  border: 1px solid rgba(73, 38, 56, 0.08);
-  border-radius: 14px;
-  box-shadow: 0 12px 35px rgba(73, 38, 56, 0.14);
-  z-index: 200;
-  animation: dropdownShow 0.25s ease;
-}
-
-@keyframes dropdownShow {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  background: #fff;
+  border-radius: 12px;
+  border-top: 4px solid #e5b870;
+  box-shadow: 0 14px 35px rgba(12, 44, 71, 0.25);
 }
 
 .ProfileMenu a,
 .ProfileMenu button {
+  display: block;
   width: 100%;
   box-sizing: border-box;
-  padding: 12px 14px;
-  color: #492638;
-  background: transparent;
+  padding: 11px 14px;
+  background: none;
   border: none;
   border-radius: 8px;
-  text-decoration: none;
-  text-align: left;
-  font-family: inherit;
-  font-size: 13px;
+  color: #0c2c47;
+  font-size: 14px;
   font-weight: 600;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: 0.2s;
 }
 
 .ProfileMenu a:hover {
-  color: #c76b83;
-  background-color: #f9e9ed;
-  padding-left: 19px;
+  background: #eef4f7;
+  color: #598da7;
 }
 
 .ProfileMenu button {
-  color: #c04458;
-  border-top: 1px solid #eee5df;
+  margin-top: 6px;
+  border-top: 1px solid #a5c1cc;
   border-radius: 0 0 8px 8px;
-  margin-top: 5px;
+  color: #92140c;
+  font-weight: 700;
 }
 
 .ProfileMenu button:hover {
-  background-color: #f9e9ed;
-  color: #a52f46;
+  background: #92140c;
+  color: #fff;
 }
 
-@media (max-width: 1050px) {
+/* Responsive */
+
+@media (max-width: 1000px) {
   .Navbar {
-    padding: 16px 4%;
+    flex-wrap: wrap;
+    padding: 12px 5%;
   }
 
   .NavLinks {
-    gap: 17px;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
   }
 
-  .NavLinks a {
+  .NavLinks::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .LogoLink {
+    font-size: 22px;
+  }
+
+  .Signup,
+  .Login,
+  .ProfileBtn {
+    padding: 8px 14px;
     font-size: 13px;
   }
 
-  .LogoLink {
-    font-size: 25px;
-  }
-
-  .NavbarBtn a {
-    padding: 10px 17px;
-  }
-}
-
-@media (max-width: 768px) {
-  .Navbar {
-    min-height: 75px;
-    padding: 14px 5%;
-  }
-
-  .LogoLink {
-    font-size: 24px;
-  }
-
-  .NavLinks {
-    gap: 12px;
-  }
-
-  .NavLinks a {
-    font-size: 11px;
-  }
-
-  .NavbarBtn {
-    gap: 8px;
-  }
-
-  .NavbarBtn a {
-    padding: 8px 13px;
-    font-size: 12px;
-  }
-
-  .ProfileBtn {
-    padding: 9px 13px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 520px) {
-  .Navbar {
-    padding: 13px 4%;
-    min-height: 68px;
-  }
-
-  .LogoLink {
-    font-size: 21px;
-  }
-
-  .NavLinks {
-    display: none;
-  }
-
-  .NavbarBtn {
-    gap: 7px;
-  }
-
-  .NavbarBtn a {
-    padding: 8px 12px;
-    font-size: 11px;
-  }
-
   .ProfileMenu {
-    width: 210px;
-  }
-}
-
-@media (max-width: 360px) {
-  .LogoLink {
-    font-size: 19px;
-  }
-
-  .NavbarBtn a {
-    padding: 7px 9px;
-    font-size: 10px;
+    min-width: 200px;
   }
 }
