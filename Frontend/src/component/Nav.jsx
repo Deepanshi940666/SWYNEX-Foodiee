@@ -55,7 +55,7 @@ const Nav = ({ isLoggedIn, onLogout }) => {
                 <div className="ProfileMenu">
                   <Link to="/profile" onClick={closeMenu}>My Profile</Link>
                   <Link to="/orders" onClick={closeMenu}>My Orders</Link>
-                  <Link to="/wishlist" onClick={closeMenu}>My Wishlist</Link>
+                  {/* <Link to="/wishlist" onClick={closeMenu}>My Wishlist</Link> */}
                   <Link to="/addresses" onClick={closeMenu}>Saved Addresses</Link>
                   <Link to="/reviews" onClick={closeMenu}>My Reviews & Ratings</Link>
                   <Link to="/support" onClick={closeMenu}>Help & Support</Link>

@@ -16,6 +16,7 @@ import Desserts  from "./pages/Desserts"
 import Profile from "./pages/Profile";
 import Orders from "./pages/Orders";
 import Wishlist from "./pages/Wishlist";
+import SeasonalSpecial from "./pages/SeasonalSpecial";
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
 
@@ -45,8 +46,9 @@ const App = () => {
         <Route path="/categories/healthy" element={<Healthy />} />
         <Route path="/categories/desserts" element={<Desserts />} />
         <Route path="/profile" element={<Profile/>}/>
-        <Route path="/" element={<Orders />}/>
-        <Route path="/" element={<Wishlist />}/>
+        <Route path="/orders" element={<Orders />}/>
+        <Route path="/wishlist" element={<Wishlist />}/>
+        <Route path="/seasonal-specials" element={<SeasonalSpecial/>}/>
       </Routes>
     </div>
   );
