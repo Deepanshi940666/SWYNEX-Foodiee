@@ -1,0 +1,239 @@
+
+.OrdersPage {
+  min-height: 100vh;
+  background-color: #fff8f5;
+  padding: 60px 8%;
+  color: #492638;
+}
+
+.OrdersContainer {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.OrdersHeading {
+  margin-bottom: 35px;
+}
+
+.OrdersHeading span {
+  color: #c46d50;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.OrdersHeading h1 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.OrdersHeading p {
+  color: #8b7580;
+  font-size: 15px;
+}
+
+.OrdersList {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.OrderCard {
+  background-color: white;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(73, 38, 56, 0.07);
+}
+
+.OrderTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.OrderLabel {
+  color: #a18d96;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.OrderTop h3 {
+  font-size: 19px;
+  margin: 7px 0;
+}
+
+.OrderTop p {
+  color: #8b7580;
+  font-size: 13px;
+}
+
+.OrderStatus {
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.OrderStatus.Delivered {
+  background-color: #e6f5eb;
+  color: #328052;
+}
+
+.OrderStatus.OutForDelivery {
+  background-color: #fff0df;
+  color: #c47a32;
+}
+
+.OrderStatus.Preparing {
+  background-color: #f0eaff;
+  color: #8060bd;
+}
+
+.OrderDivider {
+  height: 1px;
+  background-color: #f0e5e9;
+  margin: 22px 0;
+}
+
+.OrderItems h4 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.OrderItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.OrderItem small {
+  color: #8b7580;
+}
+
+.OrderPayment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.OrderPayment span {
+  color: #8b7580;
+  font-size: 12px;
+}
+
+.OrderPayment p {
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.OrderTotal {
+  text-align: right;
+}
+
+.OrderTotal h3 {
+  font-size: 21px;
+  margin-top: 5px;
+}
+
+.OrderProgress {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.ProgressStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-width: 75px;
+  text-align: center;
+}
+
+.ProgressStep span {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background-color: #eee8eb;
+  color: #a18d96;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ProgressStep.active span {
+  background-color: #c46d50;
+  color: white;
+}
+
+.ProgressStep p {
+  font-size: 11px;
+  color: #a18d96;
+}
+
+.ProgressStep.active p {
+  color: #492638;
+  font-weight: 600;
+}
+
+.ProgressLine {
+  flex: 1;
+  height: 3px;
+  background-color: #eee8eb;
+  margin-top: 12px;
+}
+
+.ProgressLine.completed {
+  background-color: #c46d50;
+}
+
+@media (max-width: 650px) {
+  .OrdersPage {
+    padding: 40px 5%;
+  }
+
+  .OrdersHeading h1 {
+    font-size: 30px;
+  }
+
+  .OrderCard {
+    padding: 22px 16px;
+  }
+
+  .OrderProgress {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .ProgressStep {
+    min-width: 68px;
+  }
+
+  .ProgressStep p {
+    font-size: 10px;
+  }
+
+  .OrderItem {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .OrderStatus {
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+
+  .OrderProgress {
+    min-width: 340px;
+  }
+}
