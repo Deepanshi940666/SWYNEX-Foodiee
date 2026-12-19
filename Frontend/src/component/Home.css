@@ -1,11 +1,5 @@
-/* =========================================
-   HOME PAGE
-   Deep Space Blue  #0c2c47
-   Sunlit Clay      #e5b870
-   Blood Red        #92140c
-   Air Force Blue   #598da7
-   Light Blue       #a5c1cc
-   ========================================= */
+
+/* Home Page */
 
 .HomePage {
   width: 100%;
@@ -100,7 +94,7 @@
   background: #0c2c47;
 }
 
-/* Hero (warm clay, different from the cool About hero) */
+/* Hero Section */
 
 .HomeHero {
   min-height: 360px;
@@ -331,7 +325,7 @@
 .HomeCategoryImage img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   transition: transform 0.4s;
 }
 
@@ -440,12 +434,11 @@
 
 .PopularCard {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 14px;
+  flex-direction: column;
   background: #fff;
-  border-left: 5px solid #e5b870;
-  border-radius: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  border-bottom: 4px solid #e5b870;
   text-decoration: none;
   color: #0c2c47;
   box-shadow: 0 4px 14px rgba(12, 44, 71, 0.07);
@@ -453,38 +446,53 @@
 }
 
 .PopularCard:hover {
-  transform: translateY(-5px);
-  border-left-color: #92140c;
+  transform: translateY(-6px);
+  border-bottom-color: #92140c;
   box-shadow: 0 10px 24px rgba(12, 44, 71, 0.14);
 }
 
-.PopularEmoji {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.PopularImage {
+  width: 100%;
+  height: 175px;
+  overflow: hidden;
   background: #a5c1cc;
-  border-radius: 14px;
-  font-size: 29px;
+}
+
+.PopularImage img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.PopularCard:hover .PopularImage img {
+  transform: scale(1.07);
+}
+
+.PopularInfo {
+  padding: 16px;
 }
 
 .PopularInfo span {
   color: #92140c;
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .PopularInfo h3 {
-  font-size: 15px;
-  margin: 5px 0;
+  font-size: 16px;
+  margin: 7px 0;
+  color: #0c2c47;
 }
 
 .PopularInfo p {
   color: #3f6580;
   font-size: 12px;
   margin: 0;
+  font-weight: 600;
 }
 
 /* Bottom Section */

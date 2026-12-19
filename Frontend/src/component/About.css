@@ -182,7 +182,7 @@
 .ab-tile img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .ab-tile:hover {
@@ -191,7 +191,7 @@
 
 .ab-tile-1 { background: #e5b870; }
 .ab-tile-2 { background: #598da7; margin-top: 28px; }
-.ab-tile-3 { background: #fff; margin-top: -28px; }
+.ab-tile-3 { background: #bb6a6a; margin-top: -28px; }
 .ab-tile-4 { background: #92140c; }
 
 /* Stats */

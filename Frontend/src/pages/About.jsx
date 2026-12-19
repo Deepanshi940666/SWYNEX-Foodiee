@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../component/About.css";
 
-import Indian from "../assets/WelcomeImages/Indian.png";
-import Italian from "../assets/WelcomeImages/Italian.png";
-import Healthy from "../assets/WelcomeImages/Healthy.png";
-import Desserts from "../assets/WelcomeImages/cake.png";
+// import Indian from "../assets/WelcomeImages/Indian.png";
+// import Italian from "../assets/WelcomeImages/Italian.png";
+// import Healthy from "../assets/WelcomeImages/Healthy.png";
+// import Desserts from "../assets/WelcomeImages/cake.png";
 
 const stats = [
   { value: "4", label: "Cuisines to explore" },
@@ -96,10 +96,10 @@ const About = () => {
           </div>
 
           <div className="ab-collage">
-            <div className="ab-tile ab-tile-1"><img src={Indian} alt="Indian" /></div>
-            <div className="ab-tile ab-tile-2"><img src={Italian} alt="Italian" /></div>
-            <div className="ab-tile ab-tile-3"><img src={Healthy} alt="Healthy" /></div>
-            <div className="ab-tile ab-tile-4"><img src={Desserts} alt="Desserts" /></div>
+            <div className="ab-tile ab-tile-1"><img src={"https://i.pinimg.com/736x/3f/d4/a3/3fd4a3b508703474aadfe08678c1ef81.jpg"} alt="Indian" /></div>
+            <div className="ab-tile ab-tile-2"><img src={"https://i.pinimg.com/736x/9b/e6/df/9be6df9955cfbe195f9c8589fb20a86c.jpg"} alt="Italian" /></div>
+            <div className="ab-tile ab-tile-3"><img src={"https://i.pinimg.com/736x/77/e3/4a/77e34a1c214505230504e81a38dabbb9.jpg"} alt="Healthy" /></div>
+            <div className="ab-tile ab-tile-4"><img src={"https://i.pinimg.com/1200x/ea/6b/11/ea6b1144f5e919542b15af45726755ac.jpg"} alt="Desserts" /></div>
           </div>
         </div>
 

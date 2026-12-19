@@ -1,27 +1,24 @@
 import { Link } from "react-router-dom";
 import "../component/Categories.css";
-
-
-
-import Indian from "../assets/WelcomeImages/Indian.png";
-import Italian from "../assets/WelcomeImages/Italian.png";
-import Healthy from "../assets/WelcomeImages/Healthy.png";
-import Desserts from "../assets/WelcomeImages/cake.png";
+import IndianThali from "../assets/WelcomeImages/IndianThali.png";
+import ItalianThali from "../assets/WelcomeImages/ItalianThali.png";
+import HealthyThali from "../assets/WelcomeImages/HealthyThali.png";
+import DessertThali from "../assets/WelcomeImages/DessertThali.png";
 
 const categories = [
   {
     id: 1,
     name: "Indian",
     description: "Traditional flavours, endless cravings.",
-    image: Indian,
-    color: "#F4F482",
+    image: IndianThali,
+    color: "#FAA381",
     path: "/categories/indian",
   },
   {
     id: 2,
     name: "Italian",
     description: "A little taste of Italy.",
-    image: Italian,
+    image: ItalianThali,
     color: "#F4AFAB",
     path: "/categories/italian",
   },
@@ -29,16 +26,16 @@ const categories = [
     id: 3,
     name: "Healthy",
     description: "Fresh choices for a happy you.",
-    image: Healthy,
-    color: "#AB87FF",
+    image: HealthyThali,
+    color: "#F4F482",
     path: "/categories/healthy",
   },
   {
     id: 4,
     name: "Desserts",
     description: "Save room for something sweet.",
-    image: Desserts,
-    color: "#FAA381",
+    image: DessertThali,
+    color: " #AB87FF",
     path: "/categories/desserts",
   },
 ];

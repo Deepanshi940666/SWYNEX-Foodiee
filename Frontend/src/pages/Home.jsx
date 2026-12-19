@@ -3,9 +3,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../component/Home.css";
 
-// import Indian from "../assets/WelcomeImages/Indian.png";
-// import Italian from "../assets/WelcomeImages/Italian.png";
-// import Healthy from "../assets/WelcomeImages/Healthy.png";
 import Seasonal from "../assets/WelcomeImages/Seasonal.png";
 
 const categories = [
@@ -35,25 +32,25 @@ const popularItems = [
   {
     name: "Paneer Specials",
     category: "Indian",
-    emoji: "🍛",
+    image: "https://mealpractice.b-cdn.net/226441756365950976/paneer-tikka-masala-with-cumin-infused-brown-rice-and-charred-bell-pepper-salad-bquZb8rOLs.webp",
     price: "Explore menu",
   },
   {
     name: "Italian Delights",
     category: "Italian",
-    emoji: "🍝",
+    image: "https://images.unsplash.com/photo-1676300184847-4ee4030409c0?auto=format&fit=crop&w=800&q=80",
     price: "Explore menu",
   },
   {
     name: "Healthy Bowls",
     category: "Healthy",
-    emoji: "🥗",
+    image: "https://www.tastingtable.com/img/gallery/say-goodbye-to-soggy-salads-this-tomato-prep-trick-keeps-those-greens-crisp/intro-1752598070.jpg",
     price: "Explore menu",
   },
   {
     name: "Sweet Treats",
     category: "Desserts",
-    emoji: "🍰",
+    image: "https://images.unsplash.com/photo-1625580832911-2bf3375bbefc?auto=format&fit=crop&w=800&q=80",
     price: "Explore menu",
   },
 ];
@@ -73,7 +70,6 @@ const Home = () => {
   return (
     <div className="HomePage">
 
-      {/* Search and Greeting */}
       <section className="HomeTop">
 
         <div className="HomeGreeting">
@@ -97,16 +93,15 @@ const Home = () => {
 
       </section>
 
-      {/* Hero Section */}
       <section className="HomeHero">
 
         <div className="HomeHeroContent">
           <span className="HeroBadge">YOUR FOOD JOURNEY STARTS HERE</span>
 
           <h2>
-            Good Food,
-            <br />
-            Great <span>Moments.</span>
+            Good Food, 
+            <br/>
+            <span> Great Moments.</span>
           </h2>
 
           <p>
@@ -121,7 +116,10 @@ const Home = () => {
 
         <div className="HomeHeroVisual">
           <div className="HeroImageCircle">
-            <img src={"https://i.pinimg.com/736x/7d/70/9e/7d709e587224ad10c33bf797de256216.jpg"} alt="Delicious Indian food" />
+            <img
+              src="https://i.pinimg.com/736x/7d/70/9e/7d709e587224ad10c33bf797de256216.jpg"
+              alt="Delicious Indian food"
+            />
           </div>
 
           <div className="HeroFloatingCard">
@@ -135,7 +133,6 @@ const Home = () => {
 
       </section>
 
-      {/* Categories */}
       <section className="HomeCategories">
 
         <div className="HomeSectionHeading">
@@ -173,7 +170,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Seasonal Specials */}
       <section className="SeasonalSection">
 
         <div className="SeasonalContent">
@@ -202,7 +198,6 @@ const Home = () => {
 
       </section>
 
-      {/* Popular Categories */}
       <section className="PopularSection">
 
         <div className="HomeSectionHeading">
@@ -225,7 +220,9 @@ const Home = () => {
               className="PopularCard"
               key={item.name}
             >
-              <div className="PopularEmoji">{item.emoji}</div>
+              <div className="PopularImage">
+                <img src={item.image} alt={item.name} />
+              </div>
 
               <div className="PopularInfo">
                 <span>{item.category}</span>
@@ -239,12 +236,11 @@ const Home = () => {
 
       </section>
 
-      {/* Bottom CTA */}
       <section className="HomeBottom">
         <h2>Hungry? Let's make it delicious!</h2>
         <p>Your next favourite meal is just a click away.</p>
 
-        <Link to="/menu" className="BottomExploreBtn">
+        <Link to="/categories" className="BottomExploreBtn">
           Order Something Yummy →
         </Link>
       </section>
