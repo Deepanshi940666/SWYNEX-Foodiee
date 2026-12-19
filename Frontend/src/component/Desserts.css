@@ -1,0 +1,193 @@
+
+.DessertsPage {
+  min-height: 100vh;
+  background-color: #fff8f5;
+  color: #492638;
+}
+
+.DessertsHeader {
+  text-align: center;
+  padding: 75px 20px;
+  background-color: #faa381;
+  color: #492638;
+}
+
+.DessertsTag {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.DessertsHeader h1 {
+  font-size: 46px;
+  margin-bottom: 15px;
+}
+
+.DessertsHeader p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.DessertsMenu {
+  padding: 65px 8%;
+}
+
+.DessertsSectionTitle {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.DessertsSectionTitle span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c46d50;
+}
+
+.DessertsSectionTitle h2 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.DessertsSectionTitle p {
+  color: #8b7580;
+}
+
+.DessertsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.DessertsCard {
+  background-color: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(73, 38, 56, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.DessertsCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(73, 38, 56, 0.13);
+}
+
+.DessertsDishImage {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+
+.DessertsDishImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.DessertsCard:hover .DessertsDishImage img {
+  transform: scale(1.05);
+}
+
+.DessertsDishInfo {
+  padding: 20px;
+}
+
+.DessertsDishInfo h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.DessertsDishInfo p {
+  color: #8b7580;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 42px;
+}
+
+.DessertsDishBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.DessertsDishBottom span {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.DessertsDishBottom button {
+  border: none;
+  background-color: #c46d50;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.DessertsDishBottom button:hover {
+  background-color: #a95138;
+}
+
+.DessertsBottom {
+  text-align: center;
+  padding: 55px 20px;
+  background-color: #ffebe2;
+}
+
+.DessertsBottom h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.DessertsBottom p {
+  color: #8b7580;
+  margin-bottom: 22px;
+}
+
+.DessertsBottom a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #492638;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.DessertsBottom a:hover {
+  background-color: #713c52;
+}
+
+@media (max-width: 900px) {
+  .DessertsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .DessertsHeader h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 600px) {
+  .DessertsMenu {
+    padding: 45px 6%;
+  }
+
+  .DessertsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .DessertsHeader h1 {
+    font-size: 30px;
+  }
+
+  .DessertsSectionTitle h2 {
+    font-size: 28px;
+  }
+}
