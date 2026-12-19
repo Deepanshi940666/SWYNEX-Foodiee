@@ -1,0 +1,193 @@
+
+.HealthyPage {
+  min-height: 100vh;
+  background-color: #f8f5ff;
+  color: #38264f;
+}
+
+.HealthyHeader {
+  text-align: center;
+  padding: 75px 20px;
+  background-color: #ab87ff;
+  color: #38264f;
+}
+
+.HealthyTag {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.HealthyHeader h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.HealthyHeader p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.HealthyMenu {
+  padding: 65px 8%;
+}
+
+.HealthySectionTitle {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.HealthySectionTitle span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #8660c9;
+}
+
+.HealthySectionTitle h2 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.HealthySectionTitle p {
+  color: #756b83;
+}
+
+.HealthyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.HealthyCard {
+  background-color: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(56, 38, 79, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.HealthyCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(56, 38, 79, 0.13);
+}
+
+.HealthyDishImage {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+
+.HealthyDishImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.HealthyCard:hover .HealthyDishImage img {
+  transform: scale(1.05);
+}
+
+.HealthyDishInfo {
+  padding: 20px;
+}
+
+.HealthyDishInfo h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.HealthyDishInfo p {
+  color: #777080;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 42px;
+}
+
+.HealthyDishBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.HealthyDishBottom span {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.HealthyDishBottom button {
+  border: none;
+  background-color: #8660c9;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.HealthyDishBottom button:hover {
+  background-color: #6843a9;
+}
+
+.HealthyBottom {
+  text-align: center;
+  padding: 55px 20px;
+  background-color: #eee5ff;
+}
+
+.HealthyBottom h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.HealthyBottom p {
+  color: #756b83;
+  margin-bottom: 22px;
+}
+
+.HealthyBottom a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #38264f;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.HealthyBottom a:hover {
+  background-color: #6843a9;
+}
+
+@media (max-width: 900px) {
+  .HealthyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .HealthyHeader h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 600px) {
+  .HealthyMenu {
+    padding: 45px 6%;
+  }
+
+  .HealthyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .HealthyHeader h1 {
+    font-size: 30px;
+  }
+
+  .HealthySectionTitle h2 {
+    font-size: 28px;
+  }
+}
