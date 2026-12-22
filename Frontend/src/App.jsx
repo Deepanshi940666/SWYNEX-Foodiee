@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -20,11 +19,11 @@ import Wishlist from "./pages/Wishlist";
 import SeasonalSpecial from "./pages/SeasonalSpecial";
 import ContactUs from "./pages/ContactUs";
 import Cart from "./pages/Cart";
+import Reviews from "./pages/Reviews";
+import HelpSupport from "./pages/HelpSupport";
 
 const App = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    !!localStorage.getItem("token")
-  );
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
 
   const [cart, setCart] = useState([]);
   const [orders, setOrders] = useState([]);
@@ -41,21 +40,30 @@ const App = () => {
   };
 
   // Add item to cart
-  const addToCart = (product) => {
+
+  const addToCart = (product, category) => {
+    const uniqueId = `${category}-${product.id}`;
+
     setCart((prevCart) => {
-      const existingItem = prevCart.find(
-        (item) => item.id === product.id
-      );
+      const existingItem = prevCart.find((item) => item.uniqueId === uniqueId);
 
       if (existingItem) {
         return prevCart.map((item) =>
-          item.id === product.id
+          item.uniqueId === uniqueId
             ? { ...item, quantity: item.quantity + 1 }
-            : item
+            : item,
         );
       }
 
-      return [...prevCart, { ...product, quantity: 1 }];
+      return [
+        ...prevCart,
+        {
+          ...product,
+          uniqueId,
+          category,
+          quantity: 1,
+        },
+      ];
     });
   };
 
@@ -63,10 +71,8 @@ const App = () => {
   const increaseQuantity = (id) => {
     setCart((prevCart) =>
       prevCart.map((item) =>
-        item.id === id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      )
+        item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
+      ),
     );
   };
 
@@ -75,26 +81,19 @@ const App = () => {
     setCart((prevCart) =>
       prevCart
         .map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity - 1 }
-            : item
+          item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
         )
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   };
 
   // Remove item
   const removeFromCart = (id) => {
-    setCart((prevCart) =>
-      prevCart.filter((item) => item.id !== id)
-    );
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
   };
 
   // Calculate cart count
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   // Confirm order
   const placeOrder = () => {
@@ -105,7 +104,7 @@ const App = () => {
       items: [...cart],
       total: cart.reduce(
         (total, item) => total + item.price * item.quantity,
-        0
+        0,
       ),
       date: new Date().toLocaleString(),
       status: "Out for Delivery",
@@ -158,13 +157,13 @@ const App = () => {
 
         <Route path="/profile" element={<Profile />} />
 
-        <Route
-          path="/orders"
-          element={<Orders orders={orders} />}
-        />
+        <Route path="/orders" element={<Orders orders={orders} />} />
 
         <Route path="/wishlist" element={<Wishlist />} />
-        <Route path="/seasonal-specials" element={<SeasonalSpecial />} />
+        <Route
+          path="/seasonal-specials"
+          element={<SeasonalSpecial addToCart={addToCart} />}
+        />
         <Route path="/contact" element={<ContactUs />} />
 
         <Route
@@ -179,6 +178,9 @@ const App = () => {
             />
           }
         />
+
+        <Route path="/reviews" element={<Reviews />} />
+        <Route path="/support" element={<HelpSupport />} />
       </Routes>
     </div>
   );
