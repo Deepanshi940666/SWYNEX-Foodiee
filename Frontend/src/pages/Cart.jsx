@@ -1,6 +1,6 @@
 
 import { useNavigate } from "react-router-dom";
-import "../components/Cart.css";
+import "../component/Cart.css";
 
 const Cart = ({
   cart,
