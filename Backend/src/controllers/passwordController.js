@@ -1,58 +1,77 @@
 const crypto = require("crypto");
-const bcrypt = require("bcryptjs"); // use "bcrypt" if that's what you installed
+const bcrypt = require("bcryptjs");
 const User = require("../models/user");
-const transporter = require("../config/email"); // path of your file
+const Otp = require("../models/otp");
+const transporter = require("../config/email");
 
-const hash = (token) => crypto.createHash("sha256").update(token).digest("hex");
-
-exports.forgotPassword = async (req, res) => {
-    try {
-        const user = await User.findOne({ email: String(req.body.email) });
-
-        if (user) {
-            const token = crypto.randomBytes(32).toString("hex");
-            user.resetToken = hash(token);
-            user.resetTokenExpire = Date.now() + 15 * 60 * 1000;
-            await user.save();
-
-            await transporter.sendMail({
-                from: process.env.EMAIL_USER,
-                to: user.email,
-                subject: "FoodieHub password reset",
-                text: `Reset your password (valid for 15 minutes): ${process.env.CLIENT_URL}/reset-password/${token}`
-            });
-        }
-
-        res.json({ message: "If this email is registered, a reset link has been sent." });
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: "Something went wrong" });
-    }
+const hash = (v) => crypto.createHash("sha256").update(String(v)).digest("hex");
+const clean = (e) => (typeof e === "string" ? e.trim().toLowerCase() : "");
+const fail = (res, err) => {
+  console.error("Password error:", err);
+  res.status(500).json({ message: "Something went wrong" });
 };
 
+// 1. OTP send karna
+exports.forgotPassword = async (req, res) => {
+  const message = "If this email is registered, an OTP has been sent.";
+  try {
+    const email = clean(req.body?.email);
+    if (!email || !(await User.exists({ email }))) return res.json({ message });
+
+    const recent = await Otp.exists({ email, createdAt: { $gt: Date.now() - 60000 } });
+    if (recent) return res.json({ message });
+
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    await Otp.deleteMany({ email });
+    await Otp.create({ email, otpHash: hash(otp), expiresAt: Date.now() + 5 * 60000 });
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: email,
+      subject: "FoodieHub Password OTP",
+      text: `Your OTP is ${otp}. It is valid for 5 minutes.`,
+    });
+    res.json({ message });
+  } catch (err) { fail(res, err); }
+};
+
+// 2. OTP verify karna
+exports.verifyOtp = async (req, res) => {
+  try {
+    const email = clean(req.body?.email);
+    const record = await Otp.findOneAndUpdate(
+      { email, expiresAt: { $gt: Date.now() }, attempts: { $lt: 5 } },
+      { $inc: { attempts: 1 } }
+    );
+    if (!record || record.otpHash !== hash(req.body?.otp))
+      return res.status(400).json({ message: "Invalid or expired OTP" });
+
+    const resetToken = crypto.randomBytes(32).toString("hex");
+    await User.updateOne({ email }, {
+      resetPasswordToken: hash(resetToken),
+      resetPasswordExpire: Date.now() + 10 * 60000,
+    });
+    await Otp.deleteMany({ email });
+    res.json({ resetToken });
+  } catch (err) { fail(res, err); }
+};
+
+// 3. making new password
 exports.resetPassword = async (req, res) => {
-    try {
-        const { password } = req.body;
-        if (!password || password.length < 8) {
-            return res.status(400).json({ message: "Password must be at least 8 characters" });
-        }
+  try {
+    const { resetToken, password, confirmPassword } = req.body || {};
+    if (!password || password !== confirmPassword)
+      return res.status(400).json({ message: "Passwords do not match" });
 
-        const user = await User.findOne({
-            resetToken: hash(req.params.token),
-            resetTokenExpire: { $gt: Date.now() }
-        });
-        if (!user) {
-            return res.status(400).json({ message: "Link is invalid or expired" });
-        }
+    const user = await User.findOne({
+      resetPasswordToken: hash(resetToken),
+      resetPasswordExpire: { $gt: Date.now() },
+    });
+    if (!user) return res.status(400).json({ message: "Session expired, try again" });
 
-        user.password = await bcrypt.hash(password, 10);
-        user.resetToken = undefined;
-        user.resetTokenExpire = undefined;
-        await user.save();
-
-        res.json({ message: "Password updated" });
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ message: "Something went wrong" });
-    }
+    user.password = await bcrypt.hash(password, 10);
+    user.resetPasswordToken = undefined;
+    user.resetPasswordExpire = undefined;
+    await user.save();
+    res.json({ message: "Password updated" });
+  } catch (err) { fail(res, err); }
 };
