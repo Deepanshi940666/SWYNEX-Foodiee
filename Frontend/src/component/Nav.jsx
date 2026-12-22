@@ -69,18 +69,18 @@ const Nav = ({ isLoggedIn, onLogout }) => {
                   <Link to="/orders" onClick={closeMenu}>
                     My Orders
                   </Link>
-                  <Link to="/addresses" onClick={closeMenu}>
+                  {/* <Link to="/addresses" onClick={closeMenu}>
                     Saved Addresses
-                  </Link>
+                  </Link> */}
                   <Link to="/reviews" onClick={closeMenu}>
                     My Reviews & Ratings
                   </Link>
                   <Link to="/support" onClick={closeMenu}>
                     Help & Support
                   </Link>
-                  <Link to="/settings" onClick={closeMenu}>
+                  {/* <Link to="/settings" onClick={closeMenu}>
                     Account Settings
-                  </Link>
+                  </Link> */}
                   <button type="button" onClick={handleLogout}>
                     Logout
                   </button>

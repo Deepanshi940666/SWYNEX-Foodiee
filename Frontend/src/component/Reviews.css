@@ -1,0 +1,418 @@
+
+
+.ReviewsPage {
+  min-height: 100vh;
+  background: #eef4f7;
+  color: #0c2c47;
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+.ReviewsPage * {
+  box-sizing: border-box;
+}
+
+.ReviewsContainer {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.ReviewsHeading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.ReviewsHeading h1 {
+  font-size: 36px;
+  color: #0c2c47;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.ReviewsHeading p {
+  color: #598da7;
+  font-size: 16px;
+}
+
+/* Rating Summary */
+
+.ReviewSummary {
+  background: #0c2c47;
+  color: #ffffff;
+  padding: 30px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 25px;
+  margin-bottom: 40px;
+  box-shadow: 0 8px 25px rgba(12, 44, 71, 0.15);
+}
+
+.SummaryBox {
+  text-align: center;
+  flex: 1;
+}
+
+.SummaryBox h2 {
+  font-size: 38px;
+  color: #e5b870;
+  margin: 0 0 8px;
+}
+
+.SummaryBox p {
+  margin: 0;
+  color: #a5c1cc;
+  font-size: 14px;
+}
+
+.SummaryDivider {
+  width: 1px;
+  height: 65px;
+  background: #598da7;
+}
+
+.ReviewStars {
+  color: #e5b870;
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+.EmptyStars {
+  color: #598da7;
+}
+
+/* Section Header */
+
+.ReviewsSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.ReviewsSectionHeader h2 {
+  font-size: 25px;
+  color: #0c2c47;
+  margin: 0;
+}
+
+.WriteReviewBtn {
+  border: none;
+  background: #e5b870;
+  color: #0c2c47;
+  padding: 13px 23px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.WriteReviewBtn:hover {
+  background: #0c2c47;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Review Form */
+
+.ReviewForm {
+  background: #ffffff;
+  border: 1px solid #a5c1cc;
+  padding: 30px;
+  border-radius: 16px;
+  margin-bottom: 35px;
+  box-shadow: 0 5px 20px rgba(12, 44, 71, 0.07);
+}
+
+.ReviewForm h3 {
+  margin: 0 0 25px;
+  font-size: 22px;
+  color: #0c2c47;
+}
+
+.ReviewFormFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.ReviewField {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ReviewField label {
+  color: #0c2c47;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ReviewField input,
+.ReviewField select,
+.ReviewField textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #a5c1cc;
+  border-radius: 8px;
+  outline: none;
+  background: #f7fafb;
+  color: #0c2c47;
+  font-size: 14px;
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+.ReviewField input:focus,
+.ReviewField select:focus,
+.ReviewField textarea:focus {
+  border-color: #598da7;
+  box-shadow: 0 0 0 3px rgba(89, 141, 167, 0.13);
+}
+
+.ReviewFullWidth {
+  grid-column: 1 / -1;
+}
+
+.ReviewField textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Star Rating */
+
+.RatingSelector {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.RatingStar {
+  border: none;
+  background: transparent;
+  color: #a5c1cc;
+  font-size: 32px;
+  padding: 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.RatingStar:hover {
+  transform: scale(1.15);
+}
+
+.RatingStar.active {
+  color: #e5b870;
+}
+
+/* Form Buttons */
+
+.ReviewFormActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.ReviewSubmitBtn,
+.ReviewCancelBtn {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ReviewSubmitBtn {
+  background: #0c2c47;
+  color: #ffffff;
+}
+
+.ReviewSubmitBtn:hover {
+  background: #598da7;
+}
+
+.ReviewCancelBtn {
+  background: #a5c1cc;
+  color: #0c2c47;
+}
+
+.ReviewCancelBtn:hover {
+  background: #d7e4e9;
+}
+
+.ReviewSuccess {
+  background: #e6f2e9;
+  color: #22643b;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Reviews List */
+
+.ReviewsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ReviewCard {
+  background: #ffffff;
+  border: 1px solid #d4e1e6;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(12, 44, 71, 0.05);
+  transition: 0.3s;
+}
+
+.ReviewCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(12, 44, 71, 0.10);
+}
+
+.ReviewCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.ReviewCardTop h3 {
+  color: #0c2c47;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.ReviewDate {
+  color: #598da7;
+  font-size: 12px;
+}
+
+.ReviewComment {
+  color: #435c6c;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.ReviewCardActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.ReviewCardActions button {
+  border: none;
+  padding: 9px 17px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ReviewCardActions button:first-child {
+  background: #a5c1cc;
+  color: #0c2c47;
+}
+
+.ReviewCardActions button:first-child:hover {
+  background: #598da7;
+  color: white;
+}
+
+.ReviewCardActions button:last-child {
+  background: #92140c;
+  color: white;
+}
+
+.ReviewCardActions button:last-child:hover {
+  background: #6f0f09;
+}
+
+/* Empty State */
+
+.NoReviews {
+  text-align: center;
+  background: #ffffff;
+  padding: 55px 20px;
+  border-radius: 15px;
+  border: 1px dashed #a5c1cc;
+  grid-column: 1 / -1;
+}
+
+.NoReviews h3 {
+  color: #0c2c47;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.NoReviews p {
+  color: #598da7;
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .ReviewsPage {
+    padding: 35px 15px;
+  }
+
+  .ReviewsHeading h1 {
+    font-size: 29px;
+  }
+
+  .ReviewSummary {
+    padding: 22px 12px;
+  }
+
+  .SummaryBox h2 {
+    font-size: 29px;
+  }
+
+  .ReviewsList {
+    grid-template-columns: 1fr;
+  }
+
+  .ReviewFormFields {
+    grid-template-columns: 1fr;
+  }
+
+  .ReviewFullWidth {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .ReviewsSectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ReviewSummary {
+    flex-direction: column;
+  }
+
+  .SummaryDivider {
+    width: 80%;
+    height: 1px;
+  }
+
+  .ReviewForm {
+    padding: 20px;
+  }
+
+  .ReviewCardTop {
+    flex-direction: column;
+  }
+
+  .ReviewFormActions {
+    flex-direction: column;
+  }
+}

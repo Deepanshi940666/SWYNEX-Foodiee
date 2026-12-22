@@ -202,3 +202,32 @@
     padding: 0 5%;
   }
 }
+.SeasonalBottom button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 115px;
+  min-height: 44px;
+  padding: 12px 24px;
+
+  background: #492638;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  z-index: 5;
+  transition: 0.3s ease;
+}
+
+.SeasonalBottom button:hover {
+  background: #6b3b52;
+  transform: translateY(-2px);
+}

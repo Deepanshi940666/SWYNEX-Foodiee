@@ -1,0 +1,423 @@
+
+
+.HelpPage {
+  min-height: 100vh;
+  background: #eef4f7;
+  color: #0c2c47;
+  padding-bottom: 50px;
+}
+
+.HelpPage * {
+  box-sizing: border-box;
+}
+
+.HelpContainer {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* Hero Section */
+
+.HelpHero {
+  background: #0c2c47;
+  color: #ffffff;
+  padding: 75px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.HelpHero h1 {
+  font-size: 40px;
+  margin: 0 0 15px;
+  font-weight: 800;
+}
+
+.HelpHero p {
+  color: #a5c1cc;
+  font-size: 16px;
+  max-width: 650px;
+  line-height: 1.8;
+  margin: 0 auto 25px;
+}
+
+.HelpHeroBtn {
+  display: inline-block;
+  text-decoration: none;
+  background: #e5b870;
+  color: #0c2c47;
+  padding: 14px 27px;
+  border-radius: 9px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.HelpHeroBtn:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* Section Headings */
+
+.HelpSectionHeading {
+  text-align: center;
+  margin: 55px 0 30px;
+}
+
+.HelpSectionHeading h2 {
+  color: #0c2c47;
+  font-size: 29px;
+  margin: 0 0 10px;
+}
+
+.HelpSectionHeading p {
+  color: #598da7;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Support Categories */
+
+.HelpCategoriesSection {
+  padding: 10px 0;
+}
+
+.HelpCategoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.HelpCategoryCard {
+  background: #ffffff;
+  border: 1px solid #d5e2e8;
+  border-radius: 14px;
+  padding: 27px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.HelpCategoryCard:hover {
+  transform: translateY(-6px);
+  border-color: #598da7;
+  box-shadow: 0 9px 25px rgba(12, 44, 71, 0.10);
+}
+
+.HelpCategoryIcon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e5eef2;
+  border-radius: 50%;
+  font-size: 27px;
+}
+
+.HelpCategoryCard h3 {
+  color: #0c2c47;
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.HelpCategoryCard p {
+  color: #598da7;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* FAQ Section */
+
+.FAQSection {
+  padding: 10px 0;
+}
+
+.FAQList {
+  max-width: 850px;
+  margin: auto;
+}
+
+.FAQItem {
+  background: #ffffff;
+  border: 1px solid #d5e2e8;
+  border-radius: 11px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.FAQItem:hover {
+  border-color: #598da7;
+}
+
+.FAQActive {
+  border-color: #598da7;
+  box-shadow: 0 5px 16px rgba(12, 44, 71, 0.07);
+}
+
+.FAQQuestion {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 19px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  cursor: pointer;
+  color: #0c2c47;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.FAQIcon {
+  color: #598da7;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.FAQAnswer {
+  padding: 0 22px 20px;
+  color: #536c7b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Contact Support Section */
+
+.ContactSupportSection {
+  padding: 10px 0;
+}
+
+.ContactSupportCard {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 7px 25px rgba(12, 44, 71, 0.08);
+  border: 1px solid #d5e2e8;
+}
+
+/* Contact Information */
+
+.ContactInfo {
+  background: #0c2c47;
+  color: #ffffff;
+  padding: 40px 30px;
+}
+
+.ContactInfo h2 {
+  font-size: 25px;
+  margin: 0 0 15px;
+  color: #e5b870;
+}
+
+.ContactInfo > p {
+  color: #a5c1cc;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.ContactInfoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.ContactInfoItem span {
+  color: #e5b870;
+  font-size: 21px;
+}
+
+.ContactInfoItem div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ContactInfoItem strong {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.ContactInfoItem p {
+  color: #a5c1cc;
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Support Form */
+
+.SupportForm {
+  padding: 40px 35px;
+}
+
+.SupportForm h2 {
+  color: #0c2c47;
+  font-size: 25px;
+  margin: 0 0 25px;
+}
+
+.SupportFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.SupportField {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.SupportField label {
+  color: #0c2c47;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.SupportField input,
+.SupportField select,
+.SupportField textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #a5c1cc;
+  border-radius: 8px;
+  background: #f7fafb;
+  color: #0c2c47;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+.SupportField input:focus,
+.SupportField select:focus,
+.SupportField textarea:focus {
+  border-color: #598da7;
+  box-shadow: 0 0 0 3px rgba(89, 141, 167, 0.13);
+}
+
+.SupportFullWidth {
+  grid-column: 1 / -1;
+}
+
+.SupportField textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.SupportSubmitBtn {
+  width: 100%;
+  border: none;
+  background: #0c2c47;
+  color: #ffffff;
+  padding: 15px;
+  margin-top: 22px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.SupportSubmitBtn:hover {
+  background: #598da7;
+}
+
+.SupportSuccess {
+  padding: 14px 17px;
+  background: #e6f2e9;
+  color: #22643b;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Bottom Section */
+
+.HelpBottom {
+  text-align: center;
+  margin: 50px 20px 0;
+  padding: 30px 15px;
+  background: #dce9ee;
+  border-radius: 14px;
+}
+
+.HelpBottom h3 {
+  color: #0c2c47;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.HelpBottom p {
+  color: #598da7;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .HelpCategoriesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ContactSupportCard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .HelpHero {
+    padding: 55px 18px;
+  }
+
+  .HelpHero h1 {
+    font-size: 30px;
+  }
+
+  .HelpSectionHeading h2 {
+    font-size: 25px;
+  }
+
+  .HelpCategoriesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .SupportFields {
+    grid-template-columns: 1fr;
+  }
+
+  .SupportFullWidth {
+    grid-column: auto;
+  }
+
+  .SupportForm {
+    padding: 28px 20px;
+  }
+
+  .ContactInfo {
+    padding: 30px 22px;
+  }
+
+  .FAQQuestion {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .FAQAnswer {
+    padding: 0 16px 17px;
+  }
+}
