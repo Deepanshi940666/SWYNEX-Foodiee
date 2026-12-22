@@ -58,7 +58,7 @@ const seasonalItems = [
   },
 ];
 
-function SeasonalSpecial() {
+function SeasonalSpecial({ addToCart }) {
   return (
     <div className="SeasonalPage">
       <div className="SeasonalHero">
@@ -100,7 +100,7 @@ function SeasonalSpecial() {
                 <div className="SeasonalBottom">
                   <span className="SeasonalPrice">₹{item.price}</span>
 
-                  <button className="SeasonalAddBtn">+ Add to Cart</button>
+                  <button onClick={() => addToCart(item, "Season")}>ADD</button>
                 </div>
               </div>
             </div>

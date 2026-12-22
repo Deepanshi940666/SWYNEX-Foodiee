@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+// import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../component/Healthy.css";
 
@@ -8,70 +7,54 @@ const healthyDishes = [
     id: 1,
     name: "Avocado Veggie Salad",
     price: 199,
-    image:
-      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
     description: "Fresh greens, avocado, cucumber and a light dressing.",
   },
   {
     id: 2,
     name: "Quinoa Power Bowl",
     price: 249,
-    image:
-      "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=600",
+    image: "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=600",
     description: "Nutritious quinoa with fresh vegetables and herbs.",
   },
   {
     id: 3,
     name: "Grilled Veggie Sandwich",
     price: 179,
-    image:
-      "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600",
+    image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600",
     description: "Whole wheat bread loaded with grilled vegetables.",
   },
   {
     id: 4,
     name: "Fresh Fruit Bowl",
     price: 149,
-    image:
-      "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600",
+    image: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600",
     description: "A refreshing mix of seasonal fruits.",
   },
   {
     id: 5,
     name: "Veggie Buddha Bowl",
     price: 229,
-    image:
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600",
+    image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600",
     description: "A balanced bowl of vegetables, grains and goodness.",
   },
   {
     id: 6,
     name: "Berry Smoothie",
     price: 159,
-    image:
-      "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600",
+    image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600",
     description: "A creamy blend of berries and natural goodness.",
   },
 ];
 
-function Healthy() {
-  const [addedItems, setAddedItems] = useState({});
-
-  const handleAdd = (id) => {
-    setAddedItems((prev) => ({
-      ...prev,
-      [id]: (prev[id] || 0) + 1,
-    }));
-  };
-
+function Healthy({ addToCart }) {
   return (
     <div className="HealthyPage">
       <section className="HealthyHeader">
         <p className="HealthyTag">EAT FRESH. FEEL GOOD.</p>
         <h1>Fresh Choices, Happy You.</h1>
         <p>
-          Nourish your body with fresh ingredients and delicious healthy
-          meals.
+          Nourish your body with fresh ingredients and delicious healthy meals.
         </p>
       </section>
 
@@ -96,10 +79,8 @@ function Healthy() {
                 <div className="HealthyDishBottom">
                   <span>₹{item.price}</span>
 
-                  <button onClick={() => handleAdd(item.id)}>
-                    {addedItems[item.id]
-                      ? `ADDED (${addedItems[item.id]})`
-                      : "ADD +"}
+                  <button onClick={() => addToCart(item, "Healthy")}>
+                    ADD +
                   </button>
                 </div>
               </div>

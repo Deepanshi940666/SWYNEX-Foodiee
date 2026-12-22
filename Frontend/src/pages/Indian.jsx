@@ -89,7 +89,9 @@ function Indian({ addToCart }) {
                 <div className="IndianDishBottom">
                   <strong>₹{dish.price}</strong>
 
-                  <button onClick={() => addToCart(dish)}>ADD +</button>
+                  <button onClick={() => addToCart(dish, "Indian")}>
+                    ADD +
+                  </button>
                 </div>
               </div>
             </div>
