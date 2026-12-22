@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Nav.css";
@@ -19,7 +18,6 @@ const Nav = ({ isLoggedIn, onLogout }) => {
 
   return (
     <nav className="Navbar">
-
       {/* Website Logo */}
       <div className="logo">
         <Link to="/" className="LogoLink">
@@ -31,13 +29,21 @@ const Nav = ({ isLoggedIn, onLogout }) => {
         <>
           {/* Logged-in Navigation */}
           <div className="NavLinks">
-            <Link to="/home" onClick={closeMenu}>Home</Link>
-            <Link to="/about" onClick={closeMenu}>About Us</Link>
-            <Link to="/categories" onClick={closeMenu}>Categories</Link>
+            <Link to="/home" onClick={closeMenu}>
+              Home
+            </Link>
+            <Link to="/about" onClick={closeMenu}>
+              About Us
+            </Link>
+            <Link to="/categories" onClick={closeMenu}>
+              Categories
+            </Link>
             <Link to="/seasonal-specials" onClick={closeMenu}>
               Seasonal Specials
             </Link>
-            <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
+            <Link to="/contact" onClick={closeMenu}>
+              Contact Us
+            </Link>
           </div>
 
           {/* Profile Dropdown */}
@@ -53,13 +59,28 @@ const Nav = ({ isLoggedIn, onLogout }) => {
 
               {open && (
                 <div className="ProfileMenu">
-                  <Link to="/profile" onClick={closeMenu}>My Profile</Link>
-                  <Link to="/orders" onClick={closeMenu}>My Orders</Link>
-                  {/* <Link to="/wishlist" onClick={closeMenu}>My Wishlist</Link> */}
-                  <Link to="/addresses" onClick={closeMenu}>Saved Addresses</Link>
-                  <Link to="/reviews" onClick={closeMenu}>My Reviews & Ratings</Link>
-                  <Link to="/support" onClick={closeMenu}>Help & Support</Link>
-                  <Link to="/settings" onClick={closeMenu}>Account Settings</Link>
+                  <Link to="/profile" onClick={closeMenu}>
+                    My Profile
+                  </Link>
+
+                  <Link to="/cart" onClick={closeMenu}>
+                    My Cart
+                  </Link>
+                  <Link to="/orders" onClick={closeMenu}>
+                    My Orders
+                  </Link>
+                  <Link to="/addresses" onClick={closeMenu}>
+                    Saved Addresses
+                  </Link>
+                  <Link to="/reviews" onClick={closeMenu}>
+                    My Reviews & Ratings
+                  </Link>
+                  <Link to="/support" onClick={closeMenu}>
+                    Help & Support
+                  </Link>
+                  <Link to="/settings" onClick={closeMenu}>
+                    Account Settings
+                  </Link>
                   <button type="button" onClick={handleLogout}>
                     Logout
                   </button>
@@ -71,11 +92,14 @@ const Nav = ({ isLoggedIn, onLogout }) => {
       ) : (
         /* Guest Navigation */
         <div className="NavbarBtn">
-          <Link to="/signup" className="Signup">Signup</Link>
-          <Link to="/login" className="Login">Login</Link>
+          <Link to="/signup" className="Signup">
+            Signup
+          </Link>
+          <Link to="/login" className="Login">
+            Login
+          </Link>
         </div>
       )}
-
     </nav>
   );
 };
