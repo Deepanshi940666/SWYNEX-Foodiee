@@ -1,4 +1,3 @@
-
 import { Link, Navigate } from "react-router-dom";
 import "../component/Welcome.css";
 import { useState, useEffect } from "react";
@@ -72,22 +71,20 @@ const Welcome = ({ isLoggedIn }) => {
         <div className="HeroContent">
           <span className="Tagline">GOOD FOOD. GOOD MOOD.</span>
 
-          <h1 key={`heading-${activeSlide}`}>
-            {slides[activeSlide].heading}
-          </h1>
+          <h1 key={`heading-${activeSlide}`}>{slides[activeSlide].heading}</h1>
 
           <p key={`description-${activeSlide}`}>
             {slides[activeSlide].description}
           </p>
 
           <div className="AllBtn">
-            <Link to="/menu" className="ExploreBtn">
+            <Link to="/categories" className="ExploreBtn">
               Explore Menu
             </Link>
 
-            <Link to="/signup" className="GetStartedBtn">
-              Get Started
-            </Link>
+            {/* <Link to="/about" className="GetStartedBtn">
+              About Us
+            </Link> */}
           </div>
         </div>
 
@@ -104,9 +101,7 @@ const Welcome = ({ isLoggedIn }) => {
             {slides.map((slide, index) => (
               <button
                 key={slide.category}
-                className={`Category ${
-                  activeSlide === index ? "active" : ""
-                }`}
+                className={`Category ${activeSlide === index ? "active" : ""}`}
                 onClick={() => setActiveSlide(index)}
                 aria-label={`Show ${slide.category} food`}
                 aria-pressed={activeSlide === index}
