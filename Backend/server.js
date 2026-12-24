@@ -1,6 +1,7 @@
 require('dotenv').config()
 const app = require('./src/app')
 const ConnectDB = require('./src/db/db')
+// const cartRoutes = require("./routes/cartRoutes");
 
 // dotenv.config()
 
