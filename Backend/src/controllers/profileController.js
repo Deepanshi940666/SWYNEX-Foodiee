@@ -1,10 +1,12 @@
 
 const User = require("../models/user");
 
-// GET USER PROFILE
+// GET PROFILE
 const getProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).select("-password -resetPasswordToken -resetPasswordExpire");
+    const user = await User.findById(req.user.id).select(
+      "-password -resetPasswordToken -resetPasswordExpire"
+    );
 
     if (!user) {
       return res.status(404).json({
@@ -17,6 +19,7 @@ const getProfile = async (req, res) => {
       success: true,
       user,
     });
+
   } catch (error) {
     console.log("Get profile error:", error);
 
@@ -28,24 +31,22 @@ const getProfile = async (req, res) => {
 };
 
 
-// UPDATE USER PROFILE
+// UPDATE PROFILE
 const updateProfile = async (req, res) => {
   try {
-    const {
-      name,
-      contactNumber,
-      addresses,
-    } = req.body;
+    const { name, contactNumber, addresses } = req.body;
 
-    if (!name || !name.trim()) {
+    // Validate name
+    if (!name || typeof name !== "string" || !name.trim()) {
       return res.status(400).json({
         success: false,
-        message: "Name is required",
+        message: "Valid name is required",
       });
     }
 
+    // Validate contact number
     if (
-      !contactNumber ||
+      typeof contactNumber !== "string" ||
       !/^\d{10}$/.test(contactNumber.trim())
     ) {
       return res.status(400).json({
@@ -54,43 +55,52 @@ const updateProfile = async (req, res) => {
       });
     }
 
+    // Validate addresses
     if (!Array.isArray(addresses) || addresses.length === 0) {
       return res.status(400).json({
         success: false,
-        message: "At least one delivery address is required",
+        message: "At least one address is required",
       });
     }
 
-    const address = addresses[0];
-
-    const requiredAddressFields = [
-      "houseNumber",
-      "street",
-      "area",
-      "city",
-      "state",
-      "pincode",
-    ];
-
-    for (const field of requiredAddressFields) {
-      if (
-        !address[field] ||
-        !address[field].trim()
-      ) {
+    for (const address of addresses) {
+      if (!address || typeof address !== "object" || Array.isArray(address)) {
         return res.status(400).json({
           success: false,
-          message: `${field} is required`,
+          message: "Invalid address",
+        });
+      }
+
+      const requiredFields = [
+        "houseNumber",
+        "street",
+        "area",
+        "city",
+        "state",
+        "pincode",
+      ];
+
+      for (const field of requiredFields) {
+        if (
+          typeof address[field] !== "string" ||
+          !address[field].trim()
+        ) {
+          return res.status(400).json({
+            success: false,
+            message: `${field} is required`,
+          });
+        }
+      }
+
+      if (!/^\d{6}$/.test(address.pincode.trim())) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid PIN code",
         });
       }
     }
 
-    if (!/^\d{6}$/.test(address.pincode.trim())) {
-      return res.status(400).json({
-        success: false,
-        message: "Enter a valid 6-digit PIN code",
-      });
-    }
-
+    // Find logged-in user
     const user = await User.findById(req.user.id);
 
     if (!user) {
@@ -100,9 +110,19 @@ const updateProfile = async (req, res) => {
       });
     }
 
+    // Update only allowed fields
     user.name = name.trim();
     user.contactNumber = contactNumber.trim();
-    user.addresses = addresses;
+
+    user.addresses = addresses.map((address) => ({
+      houseNumber: address.houseNumber.trim(),
+      street: address.street.trim(),
+      area: address.area.trim(),
+      city: address.city.trim(),
+      state: address.state.trim(),
+      pincode: address.pincode.trim(),
+      landmark: address.landmark?.trim() || "",
+    }));
 
     user.profileCompleted = true;
 
