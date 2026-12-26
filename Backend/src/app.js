@@ -12,9 +12,11 @@ app.use(express.json());
 const authRoutes = require("./routes/authRoutes");
 const cartRoutes = require("./routes/cartRoutes");
 const profileRoutes = require("./routes/profileRoutes");
+const imagekitRoutes = require("./routes/imagekitRoutes");
 
 app.use("/api/auth", authRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/imagekit", imagekitRoutes);
 
 module.exports = app;
