@@ -1,11 +1,14 @@
+
 import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import Nav from "./component/Nav";
+
 import SignUp from "./pages/SignUp";
 import Welcome from "./pages/Welcome";
 import Login from "./pages/Login";
 import ForgotPassword from "./pages/ForgotPassword";
+
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Categories from "./pages/Categories";
@@ -13,6 +16,7 @@ import Indian from "./pages/Indian";
 import Italian from "./pages/Italian";
 import Healthy from "./pages/Healthy";
 import Desserts from "./pages/Desserts";
+
 import Profile from "./pages/Profile";
 import Orders from "./pages/Orders";
 import Wishlist from "./pages/Wishlist";
@@ -25,13 +29,24 @@ import Checkout from "./pages/Checkout";
 
 const API = "http://localhost:3000";
 
-const App = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
+function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    !!localStorage.getItem("token")
+  );
 
   const [cart, setCart] = useState([]);
-  const [orders] = useState([]);
+  const [orders, setOrders] = useState([]);
 
-  // Fetch cart from MongoDB
+  // LOGOUT
+  // Keep this above fetchCart and fetchOrders.
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsLoggedIn(false);
+    setCart([]);
+    setOrders([]);
+  };
+
+  // FETCH CART FROM DATABASE
   const fetchCart = async (token) => {
     try {
       const response = await fetch(`${API}/api/cart`, {
@@ -43,55 +58,81 @@ const App = () => {
       const data = await response.json();
 
       if (response.status === 401) {
-        localStorage.removeItem("token");
-        setIsLoggedIn(false);
-        setCart([]);
+        handleLogout();
         return;
       }
 
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to fetch cart");
+      if (response.ok && data.success) {
+        setCart(
+          data.items ||
+          data.cart?.items ||
+          (Array.isArray(data.cart) ? data.cart : [])
+        );
+      } else {
+        console.error("Fetch cart error:", data.message);
       }
-
-      setCart(data.items || []);
     } catch (error) {
       console.error("Fetch cart error:", error);
     }
   };
 
-// Fetch cart after initial app load
-useEffect(() => {
-  const token = localStorage.getItem("token");
+  // FETCH ORDERS FROM DATABASE
+  const fetchOrders = async (token) => {
+    try {
+      const response = await fetch(`${API}/api/orders/my-orders`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-  if (!token) return;
+      const data = await response.json();
 
-  const loadCart = async () => {
-    await fetchCart(token);
+      if (response.status === 401) {
+        handleLogout();
+        return;
+      }
+
+      if (response.ok && data.success) {
+        setOrders(data.orders || []);
+      } else {
+        console.error("Fetch orders error:", data.message);
+      }
+    } catch (error) {
+      console.error("Fetch orders error:", error);
+    }
   };
 
-  loadCart();
-}, []);
+  // LOAD CART AND ORDERS AFTER APP STARTS
+  useEffect(() => {
+    const token = localStorage.getItem("token");
 
-  // Login
+    if (!token) return;
+
+    const loadUserData = async () => {
+      await Promise.all([
+        fetchCart(token),
+        fetchOrders(token),
+      ]);
+    };
+
+    loadUserData();
+  }, []);
+
+  // LOGIN
   const handleLogin = (token) => {
     localStorage.setItem("token", token);
     setIsLoggedIn(true);
+
     fetchCart(token);
+    fetchOrders(token);
   };
 
-  // Logout
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    setIsLoggedIn(false);
-    setCart([]);
-  };
-
-  // Add item to MongoDB cart
+  // ADD TO CART
   const addToCart = async (product, category) => {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      alert("Please login first!");
+      alert("Please login first.");
       return;
     }
 
@@ -117,28 +158,25 @@ useEffect(() => {
       const data = await response.json();
 
       if (response.status === 401) {
-        localStorage.removeItem("token");
-        setIsLoggedIn(false);
-        setCart([]);
-        throw new Error("Session expired. Please login again.");
+        handleLogout();
+        return;
       }
 
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to add item");
+      if (response.ok && data.success) {
+        await fetchCart(token);
+      } else {
+        alert(data.message || "Unable to add item to cart.");
       }
-
-      setCart(data.items || []);
-
-      alert(`${product.name} added to cart!`);
     } catch (error) {
       console.error("Add to cart error:", error);
-      alert(error.message);
     }
   };
 
-  // Update item quantity in MongoDB
+  // UPDATE QUANTITY
   const updateQuantity = async (itemId, quantity) => {
     const token = localStorage.getItem("token");
+
+    if (!token) return;
 
     try {
       const response = await fetch(
@@ -150,39 +188,46 @@ useEffect(() => {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({ quantity }),
-        },
+        }
       );
 
       const data = await response.json();
 
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to update quantity");
+      if (response.status === 401) {
+        handleLogout();
+        return;
       }
 
-      setCart(data.items || []);
+      if (response.ok && data.success) {
+        await fetchCart(token);
+      } else {
+        alert(data.message || "Unable to update quantity.");
+      }
     } catch (error) {
       console.error("Update quantity error:", error);
-      alert(error.message);
     }
   };
 
-  // Increase quantity
+  // INCREASE QUANTITY
   const increaseQuantity = (itemId, quantity) => {
     updateQuantity(itemId, quantity + 1);
   };
 
-  // Decrease quantity
+  // DECREASE QUANTITY
   const decreaseQuantity = (itemId, quantity) => {
-    if (quantity === 1) {
+    if (quantity <= 1) {
       removeFromCart(itemId);
-    } else {
-      updateQuantity(itemId, quantity - 1);
+      return;
     }
+
+    updateQuantity(itemId, quantity - 1);
   };
 
-  // Remove item from MongoDB cart
+  // REMOVE ITEM FROM CART
   const removeFromCart = async (itemId) => {
     const token = localStorage.getItem("token");
+
+    if (!token) return;
 
     try {
       const response = await fetch(
@@ -192,28 +237,49 @@ useEffect(() => {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        },
+        }
       );
 
       const data = await response.json();
 
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to remove item");
+      if (response.status === 401) {
+        handleLogout();
+        return;
       }
 
-      setCart(data.items || []);
+      if (response.ok && data.success) {
+        await fetchCart(token);
+      } else {
+        alert(data.message || "Unable to remove item.");
+      }
     } catch (error) {
-      console.error("Remove cart error:", error);
-      alert(error.message);
+      console.error("Remove cart item error:", error);
     }
   };
 
-  // Cart count
-  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+  // AFTER SUCCESSFUL ORDER
+  const handleOrderSuccess = async () => {
+    const token = localStorage.getItem("token");
 
-  // Routes
+    // Empty cart immediately in frontend.
+    setCart([]);
+
+    if (token) {
+      // Refresh orders and cart from database.
+      await Promise.all([
+        fetchOrders(token),
+        fetchCart(token),
+      ]);
+    }
+  };
+
+  const cartCount = cart.reduce(
+    (total, item) => total + (item.quantity || 0),
+    0
+  );
+
   return (
-    <div>
+    <>
       <Nav
         isLoggedIn={isLoggedIn}
         onLogout={handleLogout}
@@ -224,39 +290,32 @@ useEffect(() => {
         <Route path="/" element={<Welcome onLogin={handleLogin} />} />
 
         <Route path="/signup" element={<SignUp />} />
-
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
-
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
         <Route path="/home" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/categories" element={<Categories />} />
 
+        <Route path="/categories" element={<Categories />} />
         <Route
           path="/categories/indian"
           element={<Indian addToCart={addToCart} />}
         />
-
         <Route
           path="/categories/italian"
           element={<Italian addToCart={addToCart} />}
         />
-
         <Route
           path="/categories/healthy"
           element={<Healthy addToCart={addToCart} />}
         />
-
         <Route
           path="/categories/desserts"
           element={<Desserts addToCart={addToCart} />}
         />
 
         <Route path="/profile" element={<Profile />} />
-
         <Route path="/orders" element={<Orders orders={orders} />} />
-
         <Route path="/wishlist" element={<Wishlist />} />
 
         <Route
@@ -280,10 +339,19 @@ useEffect(() => {
 
         <Route path="/reviews" element={<Reviews />} />
         <Route path="/support" element={<HelpSupport />} />
-        <Route path="/checkout" element={<Checkout cart={cart} />} />
+
+        <Route
+          path="/checkout"
+          element={
+            <Checkout
+              cart={cart}
+              onOrderSuccess={handleOrderSuccess}
+            />
+          }
+        />
       </Routes>
-    </div>
+    </>
   );
-};
+}
 
 export default App;

@@ -33,20 +33,24 @@ function Orders({ orders = [] }) {
         ) : (
           <div className="OrdersList">
             {orders.map((order) => {
-              const currentLevel = getStatusLevel(order.status);
+              const status = order.orderStatus || "Pending";
+              const currentLevel = getStatusLevel(status);
 
               return (
-                <div className="OrderCard" key={order.id}>
+                <div className="OrderCard" key={order._id}>
 
                   <div className="OrderTop">
                     <div>
                       <span className="OrderLabel">ORDER ID</span>
-                      <h3>#{order.id}</h3>
-                      <p>{order.date}</p>
+                      <h3>#{order._id}</h3>
+
+                      <p>
+                        {new Date(order.createdAt).toLocaleString("en-IN")}
+                      </p>
                     </div>
 
-                    <span className={`OrderStatus ${getStatusClass(order.status)}`}>
-                      {order.status}
+                    <span className={`OrderStatus ${getStatusClass(status)}`}>
+                      {status}
                     </span>
                   </div>
 
@@ -55,12 +59,15 @@ function Orders({ orders = [] }) {
                   <div className="OrderItems">
                     <h4>Order Summary</h4>
 
-                    {order.items.map((item, index) => (
-                      <div className="OrderItem" key={index}>
+                    {order.items?.map((item, index) => (
+                      <div className="OrderItem" key={item.itemId || index}>
                         <span>
                           {item.name} <small>× {item.quantity}</small>
                         </span>
-                        <span>₹{item.price * item.quantity}</span>
+
+                        <span>
+                          ₹{item.price * item.quantity}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -70,18 +77,22 @@ function Orders({ orders = [] }) {
                   <div className="OrderPayment">
                     <div>
                       <span>Payment Method</span>
-                      <p>{order.payment}</p>
+                      <p>
+                        {order.paymentMethod === "COD"
+                          ? "Cash on Delivery"
+                          : order.paymentMethod}
+                      </p>
                     </div>
 
                     <div className="OrderTotal">
                       <span>Total Amount</span>
-                      <h3>₹{order.total}</h3>
+                      <h3>₹{order.totalAmount}</h3>
                     </div>
                   </div>
 
                   <div className="OrderProgress">
 
-                    <div className={`ProgressStep ${currentLevel >= 0 ? "active" : ""}`}>
+                    <div className="ProgressStep active">
                       <span>✓</span>
                       <p>Order Placed</p>
                     </div>
