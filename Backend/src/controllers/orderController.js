@@ -1,4 +1,3 @@
-
 const Order = require("../models/order");
 const Cart = require("../models/cart");
 const User = require("../models/user");
@@ -54,7 +53,7 @@ const placeOrder = async (req, res) => {
     // 5. Calculate subtotal on backend
     const subtotal = cart.items.reduce(
       (total, item) => total + item.price * item.quantity,
-      0
+      0,
     );
 
     // 6. Create order
@@ -93,7 +92,6 @@ const placeOrder = async (req, res) => {
       message: "Order placed successfully",
       order,
     });
-
   } catch (error) {
     console.log("Place order error:", error);
 
@@ -104,6 +102,28 @@ const placeOrder = async (req, res) => {
   }
 };
 
+// GET MY ORDERS
+const getMyOrders = async (req, res) => {
+  try {
+    const orders = await Order.find({
+      user: req.user.id,
+    }).sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      orders,
+    });
+  } catch (error) {
+    console.log("Get orders error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch orders",
+    });
+  }
+};
+
 module.exports = {
   placeOrder,
+  getMyOrders,
 };
