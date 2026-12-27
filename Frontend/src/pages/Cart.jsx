@@ -7,7 +7,6 @@ const Cart = ({
   increaseQuantity,
   decreaseQuantity,
   removeFromCart,
-  placeOrder,
 }) => {
   const navigate = useNavigate();
 
@@ -16,19 +15,13 @@ const Cart = ({
     0
   );
 
-  const deliveryFee = cart.length > 0 ? 40 : 0;
-  const grandTotal = subtotal + deliveryFee;
-
-  const handlePlaceOrder = () => {
-    const confirmed = window.confirm(
-      "Are you sure you want to confirm your order?"
-    );
-
-    if (confirmed) {
-      placeOrder();
-      alert("Your order has been placed successfully!");
-      navigate("/orders");
+  const handleCheckout = () => {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
     }
+
+    navigate("/checkout");
   };
 
   return (
@@ -49,11 +42,9 @@ const Cart = ({
         </div>
       ) : (
         <div className="cart-container">
-
           <div className="cart-items">
             {cart.map((item) => (
-              <div className="cart-item" key={item.id}>
-
+              <div className="cart-item" key={item.itemId}>
                 <img
                   src={item.image}
                   alt={item.name}
@@ -65,13 +56,21 @@ const Cart = ({
                   <p>₹{item.price}</p>
 
                   <div className="quantity-control">
-                    <button onClick={() => decreaseQuantity(item.id)}>
+                    <button
+                      onClick={() =>
+                        decreaseQuantity(item.itemId, item.quantity)
+                      }
+                    >
                       -
                     </button>
 
                     <span>{item.quantity}</span>
 
-                    <button onClick={() => increaseQuantity(item.id)}>
+                    <button
+                      onClick={() =>
+                        increaseQuantity(item.itemId, item.quantity)
+                      }
+                    >
                       +
                     </button>
                   </div>
@@ -82,12 +81,11 @@ const Cart = ({
 
                   <button
                     className="remove-btn"
-                    onClick={() => removeFromCart(item.id)}
+                    onClick={() => removeFromCart(item.itemId)}
                   >
                     Remove
                   </button>
                 </div>
-
               </div>
             ))}
           </div>
@@ -96,18 +94,23 @@ const Cart = ({
             <h2>Order Summary</h2>
 
             <div className="summary-row">
+              <span>Total Items</span>
+              <span>
+                {cart.reduce(
+                  (total, item) => total + item.quantity,
+                  0
+                )}
+              </span>
+            </div>
+
+            <div className="summary-row">
               <span>Subtotal</span>
               <span>₹{subtotal}</span>
             </div>
 
-            <div className="summary-row">
-              <span>Delivery Fee</span>
-              <span>₹{deliveryFee}</span>
-            </div>
-
             <div className="summary-row total-row">
               <span>Total</span>
-              <span>₹{grandTotal}</span>
+              <span>₹{subtotal}</span>
             </div>
 
             <div className="payment-info">
@@ -117,9 +120,9 @@ const Cart = ({
 
             <button
               className="checkout-btn"
-              onClick={handlePlaceOrder}
+              onClick={handleCheckout}
             >
-              Confirm Order
+              Proceed to Checkout
             </button>
 
             <button
@@ -129,7 +132,6 @@ const Cart = ({
               Continue Shopping
             </button>
           </div>
-
         </div>
       )}
     </div>

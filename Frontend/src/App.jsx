@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import Nav from "./component/Nav";
@@ -21,102 +21,197 @@ import ContactUs from "./pages/ContactUs";
 import Cart from "./pages/Cart";
 import Reviews from "./pages/Reviews";
 import HelpSupport from "./pages/HelpSupport";
+import Checkout from "./pages/Checkout";
+
+const API = "http://localhost:3000";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
 
   const [cart, setCart] = useState([]);
-  const [orders, setOrders] = useState([]);
+  const [orders] = useState([]);
 
+  // Fetch cart from MongoDB
+  const fetchCart = async (token) => {
+    try {
+      const response = await fetch(`${API}/api/cart`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        localStorage.removeItem("token");
+        setIsLoggedIn(false);
+        setCart([]);
+        return;
+      }
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to fetch cart");
+      }
+
+      setCart(data.items || []);
+    } catch (error) {
+      console.error("Fetch cart error:", error);
+    }
+  };
+
+// Fetch cart after initial app load
+useEffect(() => {
+  const token = localStorage.getItem("token");
+
+  if (!token) return;
+
+  const loadCart = async () => {
+    await fetchCart(token);
+  };
+
+  loadCart();
+}, []);
+
+  // Login
   const handleLogin = (token) => {
     localStorage.setItem("token", token);
     setIsLoggedIn(true);
+    fetchCart(token);
   };
 
+  // Logout
   const handleLogout = () => {
     localStorage.removeItem("token");
     setIsLoggedIn(false);
     setCart([]);
   };
 
-  // Add item to cart
+  // Add item to MongoDB cart
+  const addToCart = async (product, category) => {
+    const token = localStorage.getItem("token");
 
-  const addToCart = (product, category) => {
-    const uniqueId = `${category}-${product.id}`;
+    if (!token) {
+      alert("Please login first!");
+      return;
+    }
 
-    setCart((prevCart) => {
-      const existingItem = prevCart.find((item) => item.uniqueId === uniqueId);
+    try {
+      const itemId = `${category.toLowerCase()}-${product.id}`;
 
-      if (existingItem) {
-        return prevCart.map((item) =>
-          item.uniqueId === uniqueId
-            ? { ...item, quantity: item.quantity + 1 }
-            : item,
-        );
-      }
-
-      return [
-        ...prevCart,
-        {
-          ...product,
-          uniqueId,
+      const response = await fetch(`${API}/api/cart/add`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          itemId,
+          name: product.name,
+          price: product.price,
+          image: product.image,
           category,
           quantity: 1,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        localStorage.removeItem("token");
+        setIsLoggedIn(false);
+        setCart([]);
+        throw new Error("Session expired. Please login again.");
+      }
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to add item");
+      }
+
+      setCart(data.items || []);
+
+      alert(`${product.name} added to cart!`);
+    } catch (error) {
+      console.error("Add to cart error:", error);
+      alert(error.message);
+    }
+  };
+
+  // Update item quantity in MongoDB
+  const updateQuantity = async (itemId, quantity) => {
+    const token = localStorage.getItem("token");
+
+    try {
+      const response = await fetch(
+        `${API}/api/cart/update/${encodeURIComponent(itemId)}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ quantity }),
         },
-      ];
-    });
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to update quantity");
+      }
+
+      setCart(data.items || []);
+    } catch (error) {
+      console.error("Update quantity error:", error);
+      alert(error.message);
+    }
   };
 
   // Increase quantity
-  const increaseQuantity = (id) => {
-    setCart((prevCart) =>
-      prevCart.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
-      ),
-    );
+  const increaseQuantity = (itemId, quantity) => {
+    updateQuantity(itemId, quantity + 1);
   };
 
   // Decrease quantity
-  const decreaseQuantity = (id) => {
-    setCart((prevCart) =>
-      prevCart
-        .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
-        )
-        .filter((item) => item.quantity > 0),
-    );
+  const decreaseQuantity = (itemId, quantity) => {
+    if (quantity === 1) {
+      removeFromCart(itemId);
+    } else {
+      updateQuantity(itemId, quantity - 1);
+    }
   };
 
-  // Remove item
-  const removeFromCart = (id) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  // Remove item from MongoDB cart
+  const removeFromCart = async (itemId) => {
+    const token = localStorage.getItem("token");
+
+    try {
+      const response = await fetch(
+        `${API}/api/cart/remove/${encodeURIComponent(itemId)}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to remove item");
+      }
+
+      setCart(data.items || []);
+    } catch (error) {
+      console.error("Remove cart error:", error);
+      alert(error.message);
+    }
   };
 
-  // Calculate cart count
+  // Cart count
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
-  // Confirm order
-  const placeOrder = () => {
-    if (cart.length === 0) return;
-
-    const newOrder = {
-      id: Date.now(),
-      items: [...cart],
-      total: cart.reduce(
-        (total, item) => total + item.price * item.quantity,
-        0,
-      ),
-      date: new Date().toLocaleString(),
-      status: "Out for Delivery",
-      paymentMethod: "Cash on Delivery",
-    };
-
-    setOrders((prevOrders) => [newOrder, ...prevOrders]);
-    setCart([]);
-
-    return true;
-  };
-
+  // Routes
   return (
     <div>
       <Nav
@@ -127,8 +222,11 @@ const App = () => {
 
       <Routes>
         <Route path="/" element={<Welcome onLogin={handleLogin} />} />
+
         <Route path="/signup" element={<SignUp />} />
+
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
+
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
         <Route path="/home" element={<Home />} />
@@ -160,10 +258,12 @@ const App = () => {
         <Route path="/orders" element={<Orders orders={orders} />} />
 
         <Route path="/wishlist" element={<Wishlist />} />
+
         <Route
           path="/seasonal-specials"
           element={<SeasonalSpecial addToCart={addToCart} />}
         />
+
         <Route path="/contact" element={<ContactUs />} />
 
         <Route
@@ -174,17 +274,16 @@ const App = () => {
               increaseQuantity={increaseQuantity}
               decreaseQuantity={decreaseQuantity}
               removeFromCart={removeFromCart}
-              placeOrder={placeOrder}
             />
           }
         />
 
         <Route path="/reviews" element={<Reviews />} />
         <Route path="/support" element={<HelpSupport />} />
+        <Route path="/checkout" element={<Checkout cart={cart} />} />
       </Routes>
     </div>
   );
 };
 
 export default App;
-
