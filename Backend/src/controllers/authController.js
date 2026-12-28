@@ -3,19 +3,22 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const User = require("../models/user");
 
+// ================= SIGNUP =================
 const signup = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
+        success: false,
         message: "All fields are required",
       });
     }
 
     if (password.length < 8) {
       return res.status(400).json({
-        message: "Password should be of 8 or more than 8 characters",
+        success: false,
+        message: "Password must be at least 8 characters",
       });
     }
 
@@ -27,45 +30,51 @@ const signup = async (req, res) => {
 
     if (existingUser) {
       return res.status(409).json({
+        success: false,
         message: "Email already registered",
       });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    await User.create({
+    const user = await User.create({
       name: name.trim(),
       email: normalizedEmail,
       password: hashedPassword,
+      role: "customer",
     });
 
     return res.status(201).json({
-      message: "Account created successfully",
+      success: true,
+      message: "Customer account created successfully",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
     });
 
   } catch (error) {
     console.log("Signup error:", error);
 
-    if (error.code === 11000) {
-      return res.status(409).json({
-        message: "Email already registered",
-      });
-    }
-
     return res.status(500).json({
+      success: false,
       message: "Server error",
     });
   }
 };
 
 
+// ================= LOGIN =================
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({
-        message: "All fields are required",
+        success: false,
+        message: "Email and password are required",
       });
     }
 
@@ -77,6 +86,7 @@ const login = async (req, res) => {
 
     if (!user) {
       return res.status(401).json({
+        success: false,
         message: "Invalid email or password",
       });
     }
@@ -88,6 +98,7 @@ const login = async (req, res) => {
 
     if (!isMatch) {
       return res.status(401).json({
+        success: false,
         message: "Invalid email or password",
       });
     }
@@ -104,6 +115,7 @@ const login = async (req, res) => {
     );
 
     return res.status(200).json({
+      success: true,
       message: "Login successful",
       token,
 
@@ -120,9 +132,13 @@ const login = async (req, res) => {
     console.log("Login error:", error);
 
     return res.status(500).json({
+      success: false,
       message: "Server error",
     });
   }
 };
 
-module.exports = { signup, login };
+module.exports = {
+  signup,
+  login,
+};

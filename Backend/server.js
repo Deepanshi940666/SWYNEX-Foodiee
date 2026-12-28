@@ -1,17 +1,27 @@
-require('dotenv').config()
-const app = require('./src/app')
-const ConnectDB = require('./src/db/db')
-// const cartRoutes = require("./routes/cartRoutes");
 
-// dotenv.config()
+require("dotenv").config();
 
-ConnectDB()
+const app = require("./src/app");
+const ConnectDB = require("./src/db/db");
 
-app.get('/', (req, res) => {
-    res.send('Welcome to FoodieHub Backend!');
+const PORT = process.env.PORT || 3000;
+
+app.get("/", (req, res) => {
+  res.send("Welcome to FoodieHub Backend!");
 });
 
-app.listen(process.env.PORT, ()=>{
-    console.log(`Server is running on port ${process.env.PORT}`);
-    
-})
+const startServer = async () => {
+  try {
+    await ConnectDB();
+
+    app.listen(PORT, () => {
+      console.log(`FoodieHub server running on port ${PORT}`);
+    });
+
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
+};
+
+startServer();
