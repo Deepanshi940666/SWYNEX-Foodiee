@@ -1,7 +1,7 @@
 
 const mongoose = require("mongoose");
 
-// Ordered Food Item
+// ORDER ITEM
 const orderItemSchema = new mongoose.Schema(
   {
     itemId: {
@@ -33,7 +33,7 @@ const orderItemSchema = new mongoose.Schema(
   { _id: false }
 );
 
-// Delivery Address Snapshot
+// DELIVERY ADDRESS
 const deliveryAddressSchema = new mongoose.Schema(
   {
     houseNumber: String,
@@ -50,7 +50,29 @@ const deliveryAddressSchema = new mongoose.Schema(
   { _id: false }
 );
 
-// Main Order Schema
+// STATUS HISTORY
+const statusHistorySchema = new mongoose.Schema(
+  {
+    status: {
+      type: String,
+      enum: [
+        "Pending",
+        "Confirmed",
+        "Out for Delivery",
+        "Delivered",
+        "Cancelled",
+      ],
+      required: true,
+    },
+    updatedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { _id: false }
+);
+
+// MAIN ORDER SCHEMA
 const orderSchema = new mongoose.Schema(
   {
     user: {
@@ -103,6 +125,19 @@ const orderSchema = new mongoose.Schema(
         "Cancelled",
       ],
       default: "Pending",
+    },
+
+    // ASSIGNED DELIVERY PARTNER
+    deliveryPartner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    // ORDER STATUS HISTORY
+    statusHistory: {
+      type: [statusHistorySchema],
+      default: [],
     },
   },
   { timestamps: true }
