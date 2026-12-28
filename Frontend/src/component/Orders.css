@@ -1,119 +1,331 @@
 
+/* =====================================
+   FOODIEHUB - MY ORDERS
+   ===================================== */
+
 .OrdersPage {
   min-height: 100vh;
-  background-color: #fff8f5;
-  padding: 60px 8%;
-  color: #492638;
+  background-color: #f1f6f8;
+  padding: 65px 8%;
+  color: #0c2c47;
 }
 
 .OrdersContainer {
-  max-width: 1000px;
+  max-width: 1050px;
   margin: 0 auto;
 }
 
+/* PAGE HEADING */
+
 .OrdersHeading {
-  margin-bottom: 35px;
+  margin-bottom: 40px;
 }
 
-.OrdersHeading span {
-  color: #c46d50;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
+.OrdersEyebrow {
+  color: #598da7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
 }
 
 .OrdersHeading h1 {
-  font-size: 36px;
+  font-size: 39px;
+  font-weight: 800;
   margin: 12px 0;
+  color: #0c2c47;
+}
+
+.OrdersHeading h1 span {
+  color: #e5b870;
 }
 
 .OrdersHeading p {
-  color: #8b7580;
+  color: #668092;
   font-size: 15px;
+  line-height: 1.7;
 }
+
+/* EMPTY ORDERS */
+
+.EmptyOrders {
+  background: white;
+  padding: 65px 20px;
+  text-align: center;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(12, 44, 71, 0.06);
+}
+
+.EmptyOrderIcon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #e8f0f4;
+  color: #598da7;
+  font-size: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.EmptyOrders h2 {
+  color: #0c2c47;
+  margin-bottom: 10px;
+}
+
+.EmptyOrders p {
+  color: #8299a7;
+  font-size: 14px;
+}
+
+/* ORDERS LIST */
 
 .OrdersList {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 28px;
 }
 
 .OrderCard {
-  background-color: white;
-  padding: 28px;
-  border-radius: 16px;
-  box-shadow: 0 5px 20px rgba(73, 38, 56, 0.07);
+  background: #ffffff;
+  padding: 30px;
+  border: 1px solid #e4edf1;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(12, 44, 71, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+
+.OrderCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 35px rgba(12, 44, 71, 0.10);
+}
+
+/* ORDER HEADER */
 
 .OrderTop {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 15px;
 }
 
 .OrderLabel {
-  color: #a18d96;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  display: block;
+  color: #7893a3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
-.OrderTop h3 {
-  font-size: 19px;
-  margin: 7px 0;
+.OrderIdentity h3 {
+  display: inline-block;
+  color: #0c2c47;
+  background: #edf4f7;
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 17px;
+  letter-spacing: 1.2px;
+  margin: 9px 0;
 }
 
-.OrderTop p {
-  color: #8b7580;
-  font-size: 13px;
+.OrderIdentity p {
+  color: #8298a5;
+  font-size: 12px;
 }
+
+/* STATUS */
 
 .OrderStatus {
-  padding: 9px 14px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
+.StatusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 .OrderStatus.Delivered {
-  background-color: #e6f5eb;
-  color: #328052;
+  background: #e8f3eb;
+  color: #39764c;
 }
 
 .OrderStatus.OutForDelivery {
-  background-color: #fff0df;
-  color: #c47a32;
+  background: #fbf2df;
+  color: #98702c;
 }
 
 .OrderStatus.Preparing {
-  background-color: #f0eaff;
-  color: #8060bd;
+  background: #eaf1f6;
+  color: #477b9b;
 }
+
+/* DIVIDER */
 
 .OrderDivider {
   height: 1px;
-  background-color: #f0e5e9;
-  margin: 22px 0;
+  background: #e9eff2;
+  margin: 24px 0;
 }
 
-.OrderItems h4 {
-  font-size: 16px;
-  margin-bottom: 15px;
+/* ORDER SUMMARY */
+
+.SectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
 }
+
+.SectionHeading h4 {
+  font-size: 17px;
+  color: #0c2c47;
+  font-weight: 750;
+}
+
+.SectionHeading > span {
+  font-size: 11px;
+  color: #598da7;
+  background: #edf4f7;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+/* FOOD ITEMS */
 
 .OrderItem {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
-  margin: 12px 0;
-  font-size: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0f3f5;
 }
 
-.OrderItem small {
-  color: #8b7580;
+.OrderItem:last-child {
+  border-bottom: none;
 }
+
+.OrderItemInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.OrderFoodImage,
+.OrderFoodPlaceholder {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.OrderFoodImage {
+  object-fit: cover;
+  background: #edf3f6;
+}
+
+.OrderFoodPlaceholder {
+  background: #edf3f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+}
+
+.OrderFoodDetails h5 {
+  color: #0c2c47;
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 7px;
+}
+
+.OrderFoodDetails p {
+  color: #8297a4;
+  font-size: 12px;
+}
+
+.OrderItemPrice {
+  color: #92140c;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* DELIVERY ADDRESS */
+
+.DeliveryAddress {
+  background: #f5f8fa;
+  border: 1px solid #e5edf1;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.AddressHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.AddressIcon {
+  width: 39px;
+  height: 39px;
+  background: #0c2c47;
+  color: #e5b870;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.AddressHeading h4 {
+  color: #0c2c47;
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 4px;
+}
+
+.AddressHeading p {
+  color: #8297a4;
+  font-size: 11px;
+}
+
+.AddressDetails {
+  padding-left: 51px;
+}
+
+.AddressDetails h5 {
+  color: #0c2c47;
+  font-size: 14px;
+  font-weight: 750;
+  margin-bottom: 7px;
+}
+
+.AddressDetails p {
+  color: #607c8e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.AddressUnavailable {
+  color: #92140c;
+  font-size: 12px;
+  padding-left: 51px;
+}
+
+/* PAYMENT DETAILS */
 
 .OrderPayment {
   display: flex;
@@ -122,14 +334,34 @@
   gap: 15px;
 }
 
-.OrderPayment span {
-  color: #8b7580;
-  font-size: 12px;
+.PaymentMethod > span,
+.OrderTotal > span {
+  color: #8297a4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
 }
 
-.OrderPayment p {
+.PaymentMethod p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 10px;
+  color: #0c2c47;
   font-size: 14px;
-  margin-top: 6px;
+  font-weight: 600;
+}
+
+.PaymentIcon {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #edf4f7;
+  color: #598da7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
 }
 
 .OrderTotal {
@@ -137,81 +369,151 @@
 }
 
 .OrderTotal h3 {
-  font-size: 21px;
-  margin-top: 5px;
+  margin-top: 8px;
+  color: #92140c;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* ORDER TRACKING */
+
+.OrderTracking {
+  margin-top: 27px;
+  padding: 20px;
+  background: #f5f8fa;
+  border: 1px solid #eaf0f3;
+  border-radius: 13px;
+}
+
+.TrackingHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.TrackingHeading h4 {
+  font-size: 15px;
+  color: #0c2c47;
+  font-weight: 750;
+}
+
+.TrackingHeading > span {
+  color: #598da7;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
 }
 
 .OrderProgress {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-top: 30px;
 }
 
 .ProgressStep {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-width: 75px;
   text-align: center;
 }
 
-.ProgressStep span {
-  width: 27px;
-  height: 27px;
+.ProgressStep > span {
+  width: 29px;
+  height: 29px;
   border-radius: 50%;
-  background-color: #eee8eb;
-  color: #a18d96;
+  background: #dfe8ed;
+  color: #91a5b0;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  transition: 0.3s ease;
 }
 
-.ProgressStep.active span {
-  background-color: #c46d50;
-  color: white;
+.ProgressStep.active > span {
+  background: #0c2c47;
+  color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(165, 193, 204, 0.3);
 }
 
 .ProgressStep p {
-  font-size: 11px;
-  color: #a18d96;
+  font-size: 10px;
+  color: #91a5b0;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .ProgressStep.active p {
-  color: #492638;
-  font-weight: 600;
+  color: #0c2c47;
+  font-weight: 750;
 }
 
 .ProgressLine {
   flex: 1;
   height: 3px;
-  background-color: #eee8eb;
-  margin-top: 12px;
+  background: #dfe8ed;
+  margin-top: 13px;
+  border-radius: 10px;
 }
 
 .ProgressLine.completed {
-  background-color: #c46d50;
+  background: #598da7;
 }
 
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 650px) {
+
   .OrdersPage {
     padding: 40px 5%;
   }
 
   .OrdersHeading h1 {
-    font-size: 30px;
+    font-size: 31px;
   }
 
   .OrderCard {
     padding: 22px 16px;
   }
 
+  .OrderTop {
+    align-items: flex-start;
+  }
+
+  .OrderStatus {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .OrderFoodImage,
+  .OrderFoodPlaceholder {
+    width: 57px;
+    height: 57px;
+  }
+
+  .OrderFoodDetails h5 {
+    font-size: 13px;
+  }
+
+  .OrderItemPrice {
+    font-size: 14px;
+  }
+
+  .AddressDetails {
+    padding-left: 0;
+  }
+
+  .AddressUnavailable {
+    padding-left: 0;
+  }
+
   .OrderProgress {
     overflow-x: auto;
-    padding-bottom: 8px;
+    padding: 7px 3px 12px;
   }
 
   .ProgressStep {
@@ -219,21 +521,35 @@
   }
 
   .ProgressStep p {
-    font-size: 10px;
+    font-size: 9px;
   }
 
-  .OrderItem {
-    font-size: 13px;
+  .OrderTracking {
+    padding: 17px 10px;
+  }
+
+  .ProgressLine {
+    min-width: 13px;
   }
 }
 
 @media (max-width: 400px) {
-  .OrderStatus {
-    font-size: 10px;
-    padding: 8px 10px;
+
+  .OrderTop {
+    flex-direction: column;
   }
 
-  .OrderProgress {
-    min-width: 340px;
+  .OrderPayment {
+    align-items: flex-start;
+  }
+
+  .OrderTotal h3 {
+    font-size: 21px;
+  }
+
+  .OrderFoodImage,
+  .OrderFoodPlaceholder {
+    width: 49px;
+    height: 49px;
   }
 }

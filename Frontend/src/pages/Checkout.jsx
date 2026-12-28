@@ -1,11 +1,10 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../component/Checkout.css";
 
 const API = "http://localhost:3000";
 
-function Checkout() {
+function Checkout({ onOrderSuccess }) {
   const navigate = useNavigate();
 
   const [profile, setProfile] = useState(null);
@@ -42,25 +41,18 @@ function Checkout() {
         const profileData = await profileResponse.json();
         const cartData = await cartResponse.json();
 
-        if (
-          profileResponse.status === 401 ||
-          cartResponse.status === 401
-        ) {
+        if (profileResponse.status === 401 || cartResponse.status === 401) {
           localStorage.removeItem("token");
           navigate("/login");
           return;
         }
 
         if (!profileResponse.ok || !profileData.success) {
-          throw new Error(
-            profileData.message || "Unable to fetch profile"
-          );
+          throw new Error(profileData.message || "Unable to fetch profile");
         }
 
         if (!cartResponse.ok || !cartData.success) {
-          throw new Error(
-            cartData.message || "Unable to fetch cart"
-          );
+          throw new Error(cartData.message || "Unable to fetch cart");
         }
 
         const user = profileData.user;
@@ -73,9 +65,8 @@ function Checkout() {
 
         // Calculate subtotal from actual cart items
         const calculatedSubtotal = fetchedCart.reduce(
-          (total, item) =>
-            total + item.price * item.quantity,
-          0
+          (total, item) => total + item.price * item.quantity,
+          0,
         );
 
         setSubtotal(calculatedSubtotal);
@@ -87,7 +78,7 @@ function Checkout() {
             ["houseNumber", "street", "area", "city", "state"].every(
               (field) =>
                 typeof address[field] === "string" &&
-                address[field].trim() !== ""
+                address[field].trim() !== "",
             ) &&
             typeof address.pincode === "string" &&
             /^\d{6}$/.test(address.pincode.trim())
@@ -106,14 +97,11 @@ function Checkout() {
           user.addresses.every(validAddress);
 
         if (!profileIsComplete) {
-          alert(
-            "Please complete your profile before placing an order."
-          );
+          alert("Please complete your profile before placing an order.");
 
           navigate("/profile");
           return;
         }
-
       } catch (err) {
         if (isMounted) {
           setError(err.message || "Something went wrong");
@@ -154,7 +142,7 @@ function Checkout() {
     }
 
     const confirmed = window.confirm(
-      "Are you sure you want to place this COD order?"
+      "Are you sure you want to place this COD order?",
     );
 
     if (!confirmed) return;
@@ -189,19 +177,24 @@ function Checkout() {
       }
 
       if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Unable to place order"
-        );
+        throw new Error(data.message || "Unable to place order");
       }
 
-      // Backend clears cart after successful order placement
+      // Backend has successfully placed the order.
+
+      // Clear local Checkout state
       setCart([]);
       setSubtotal(0);
 
+      // Update App.jsx cart and orders states
+      if (onOrderSuccess) {
+        await onOrderSuccess();
+      }
+
       alert("Your order has been placed successfully!");
 
+      // Navigate only after frontend data is updated
       navigate("/orders");
-
     } catch (err) {
       setError(err.message || "Unable to place order");
     } finally {
@@ -211,11 +204,7 @@ function Checkout() {
 
   // Loading
   if (loading) {
-    return (
-      <div className="checkout-message">
-        Loading checkout...
-      </div>
-    );
+    return <div className="checkout-message">Loading checkout...</div>;
   }
 
   // Error
@@ -224,9 +213,7 @@ function Checkout() {
       <div className="checkout-message">
         <p>{error}</p>
 
-        <button onClick={() => navigate("/cart")}>
-          Back to Cart
-        </button>
+        <button onClick={() => navigate("/cart")}>Back to Cart</button>
       </div>
     );
   }
@@ -237,9 +224,7 @@ function Checkout() {
     <div className="checkout-container">
       <h1>Checkout</h1>
 
-      <p className="checkout-subtitle">
-        Review your order before confirming.
-      </p>
+      <p className="checkout-subtitle">Review your order before confirming.</p>
 
       {/* Delivery Address */}
       <section className="checkout-section">
@@ -247,14 +232,11 @@ function Checkout() {
 
         <select
           value={addressIndex}
-          onChange={(e) =>
-            setAddressIndex(Number(e.target.value))
-          }
+          onChange={(e) => setAddressIndex(Number(e.target.value))}
         >
           {profile.addresses.map((address, index) => (
             <option key={index} value={index}>
-              {address.houseNumber}, {address.area},{" "}
-              {address.city}
+              {address.houseNumber}, {address.area}, {address.city}
             </option>
           ))}
         </select>
@@ -295,18 +277,13 @@ function Checkout() {
           <p>Your cart is empty.</p>
         ) : (
           cart.map((item) => (
-            <div
-              className="checkout-item"
-              key={item.itemId}
-            >
+            <div className="checkout-item" key={item.itemId}>
               <div>
                 <h3>{item.name}</h3>
                 <p>Quantity: {item.quantity}</p>
               </div>
 
-              <strong>
-                ₹{item.price * item.quantity}
-              </strong>
+              <strong>₹{item.price * item.quantity}</strong>
             </div>
           ))
         )}
@@ -315,10 +292,7 @@ function Checkout() {
           <span>Total Items</span>
 
           <strong>
-            {cart.reduce(
-              (total, item) => total + item.quantity,
-              0
-            )}
+            {cart.reduce((total, item) => total + item.quantity, 0)}
           </strong>
         </div>
 
@@ -344,11 +318,7 @@ function Checkout() {
       </section>
 
       {/* Error Message */}
-      {error && (
-        <p className="checkout-error">
-          {error}
-        </p>
-      )}
+      {error && <p className="checkout-error">{error}</p>}
 
       {/* Place Order */}
       <button
@@ -356,16 +326,11 @@ function Checkout() {
         onClick={handlePlaceOrder}
         disabled={placingOrder || cart.length === 0}
       >
-        {placingOrder
-          ? "Placing Order..."
-          : `Place Order · ₹${subtotal}`}
+        {placingOrder ? "Placing Order..." : `Place Order · ₹${subtotal}`}
       </button>
 
       {/* Back to Cart */}
-      <button
-        className="back-cart-btn"
-        onClick={() => navigate("/cart")}
-      >
+      <button className="back-cart-btn" onClick={() => navigate("/cart")}>
         Back to Cart
       </button>
     </div>
