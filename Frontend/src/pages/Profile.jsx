@@ -1,9 +1,26 @@
 
-import { useState } from "react";
-import "../component/Profile.css";
+import { useState, useEffect } from "react";
+import "../components/Profile.css";
+
+const API = "http://localhost:3000";
+
+const emptyAddress = {
+  fullName: "",
+  phone: "",
+  alternatePhone: "",
+  label: "Home",
+  houseNumber: "",
+  street: "",
+  area: "",
+  landmark: "",
+  city: "",
+  state: "",
+  pincode: "",
+  instructions: "",
+  isDefault: false,
+};
 
 function Profile() {
-  // Personal Information
   const [profile, setProfile] = useState({
     name: "",
     email: "",
@@ -14,28 +31,109 @@ function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  // Address Management
-  const emptyAddress = {
-    fullName: "",
-    phone: "",
-    alternatePhone: "",
-    label: "Home",
-    house: "",
-    street: "",
-    area: "",
-    landmark: "",
-    city: "",
-    state: "",
-    pincode: "",
-    instructions: "",
-  };
-
   const [addresses, setAddresses] = useState([]);
-  const [addressForm, setAddressForm] = useState({ ...emptyAddress });
+  const [originalAddresses, setOriginalAddresses] = useState([]);
+
+  const [addressForm, setAddressForm] = useState({
+    ...emptyAddress,
+  });
+
   const [showAddressForm, setShowAddressForm] = useState(false);
   const [editingAddressId, setEditingAddressId] = useState(null);
 
-  // Profile Handlers
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  // ===================================
+  // LOAD PROFILE
+  // ===================================
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchProfile = async () => {
+      try {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+          throw new Error("Please login first.");
+        }
+
+        const response = await fetch(`${API}/api/profile`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          signal: controller.signal,
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Failed to load profile.");
+        }
+
+        const user = data.user;
+
+        const savedAddresses = (user.addresses || []).map(
+          (address, index) => ({
+            ...emptyAddress,
+            ...address,
+            id: address._id || `address-${index}`,
+          })
+        );
+
+        setProfile({
+          name: user.name || "",
+          email: user.email || "",
+          phone: user.contactNumber || "",
+        });
+
+        setAddresses(savedAddresses);
+        setOriginalAddresses(savedAddresses);
+
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          console.error("Profile loading error:", err);
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchProfile().catch((err) => {
+      if (err.name !== "AbortError") {
+        console.error(err);
+      }
+    });
+
+    return () => controller.abort();
+  }, []);
+
+  // ===================================
+  // START EDITING
+  // ===================================
+
+  const startEditing = () => {
+    if (!isEditing) {
+      setOriginalProfile({ ...profile });
+      setOriginalAddresses(
+        addresses.map((address) => ({ ...address }))
+      );
+    }
+
+    setIsEditing(true);
+    setSaved(false);
+  };
+
+  // ===================================
+  // PROFILE INPUT
+  // ===================================
+
   const handleProfileChange = (e) => {
     const { name, value } = e.target;
 
@@ -48,29 +146,136 @@ function Profile() {
   };
 
   const handleEditProfile = () => {
-    setOriginalProfile({ ...profile });
-    setIsEditing(true);
+    startEditing();
   };
 
-  const handleProfileSave = (e) => {
+  // ===================================
+  // SAVE PROFILE + ADDRESSES
+  // ===================================
+
+  const handleProfileSave = async (e) => {
     e.preventDefault();
 
-    setIsEditing(false);
-    setOriginalProfile(null);
-    setSaved(true);
+    if (saving) return;
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      setError("Please login first.");
+      return;
+    }
+
+    try {
+      setSaving(true);
+      setError("");
+
+      if (!profile.name.trim()) {
+        throw new Error("Name is required.");
+      }
+
+      if (!/^[6-9]\d{9}$/.test(profile.phone.trim())) {
+        throw new Error("Enter a valid 10-digit phone number.");
+      }
+
+      if (addresses.length === 0) {
+        throw new Error("Please add at least one delivery address.");
+      }
+
+      const response = await fetch(`${API}/api/profile`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name: profile.name.trim(),
+          contactNumber: profile.phone.trim(),
+
+          addresses: addresses.map((address) => ({
+            fullName: address.fullName,
+            phone: address.phone,
+            alternatePhone: address.alternatePhone || "",
+            label: address.label,
+            houseNumber: address.houseNumber,
+            street: address.street,
+            area: address.area,
+            landmark: address.landmark || "",
+            city: address.city,
+            state: address.state,
+            pincode: address.pincode,
+            instructions: address.instructions || "",
+            isDefault: address.isDefault,
+          })),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Profile update failed.");
+      }
+
+      const user = data.user;
+
+      const updatedAddresses = (user.addresses || []).map(
+        (address, index) => ({
+          ...emptyAddress,
+          ...address,
+          id: address._id || `address-${index}`,
+        })
+      );
+
+      setProfile({
+        name: user.name || "",
+        email: user.email || "",
+        phone: user.contactNumber || "",
+      });
+
+      setAddresses(updatedAddresses);
+      setOriginalAddresses(updatedAddresses);
+      setOriginalProfile(null);
+
+      setIsEditing(false);
+      setSaved(true);
+
+      alert("Profile updated successfully!");
+
+    } catch (err) {
+      console.error("Save profile error:", err);
+      setError(err.message);
+      alert(err.message);
+
+    } finally {
+      setSaving(false);
+    }
   };
+
+  // ===================================
+  // CANCEL PROFILE EDIT
+  // ===================================
 
   const handleProfileCancel = () => {
     if (originalProfile) {
-      setProfile(originalProfile);
+      setProfile({ ...originalProfile });
     }
+
+    setAddresses(
+      originalAddresses.map((address) => ({ ...address }))
+    );
 
     setIsEditing(false);
     setOriginalProfile(null);
     setSaved(false);
+    setError("");
+    setShowAddressForm(false);
+    setEditingAddressId(null);
+    setAddressForm({ ...emptyAddress });
   };
 
-  // Address Input Handler
+  // ===================================
+  // ADDRESS INPUT
+  // ===================================
+
   const handleAddressChange = (e) => {
     const { name, value } = e.target;
 
@@ -80,14 +285,22 @@ function Profile() {
     }));
   };
 
-  // Open Add Address Form
+  // ===================================
+  // ADD ADDRESS
+  // ===================================
+
   const handleAddAddress = () => {
+    startEditing();
+
     setAddressForm({ ...emptyAddress });
     setEditingAddressId(null);
     setShowAddressForm(true);
   };
 
-  // Save or Update Address
+  // ===================================
+  // ADD / UPDATE ADDRESS
+  // ===================================
+
   const handleAddressSubmit = (e) => {
     e.preventDefault();
 
@@ -106,7 +319,7 @@ function Profile() {
     } else {
       const newAddress = {
         ...addressForm,
-        id: Date.now(),
+        id: `new-${Date.now()}`,
         isDefault: addresses.length === 0,
       };
 
@@ -116,75 +329,79 @@ function Profile() {
     setAddressForm({ ...emptyAddress });
     setEditingAddressId(null);
     setShowAddressForm(false);
+    setSaved(false);
   };
 
-  // Edit Address
+  // ===================================
+  // EDIT ADDRESS
+  // ===================================
+
   const handleEditAddress = (address) => {
+    startEditing();
+
     setAddressForm({
-      fullName: address.fullName,
-      phone: address.phone,
-      alternatePhone: address.alternatePhone,
-      label: address.label,
-      house: address.house,
-      street: address.street,
-      area: address.area,
-      landmark: address.landmark,
-      city: address.city,
-      state: address.state,
-      pincode: address.pincode,
-      instructions: address.instructions,
+      ...emptyAddress,
+      ...address,
     });
 
     setEditingAddressId(address.id);
     setShowAddressForm(true);
   };
 
-  // Delete Address
+  // ===================================
+  // DELETE ADDRESS
+  // ===================================
+
   const handleDeleteAddress = (id) => {
-    setAddresses((prev) => {
-      const deletedAddress = prev.find(
-        (address) => address.id === id
-      );
+    startEditing();
 
-      let updated = prev.filter(
-        (address) => address.id !== id
-      );
+    const updated = addresses.filter(
+      (address) => address.id !== id
+    );
 
-      if (deletedAddress?.isDefault && updated.length > 0) {
-        updated = updated.map((address, index) => ({
-          ...address,
-          isDefault: index === 0,
-        }));
-      }
+    if (updated.length > 0 && !updated.some((a) => a.isDefault)) {
+      updated[0].isDefault = true;
+    }
 
-      return updated;
-    });
+    setAddresses(updated);
+    setSaved(false);
 
     if (editingAddressId === id) {
-      setShowAddressForm(false);
-      setEditingAddressId(null);
-      setAddressForm({ ...emptyAddress });
+      handleCancelAddress();
     }
   };
 
-  // Set Default Address
+  // ===================================
+  // SET DEFAULT ADDRESS
+  // ===================================
+
   const handleSetDefault = (id) => {
+    startEditing();
+
     setAddresses((prev) =>
       prev.map((address) => ({
         ...address,
         isDefault: address.id === id,
       }))
     );
+
+    setSaved(false);
   };
 
-  // Cancel Address Form
+  // ===================================
+  // CANCEL ADDRESS FORM
+  // ===================================
+
   const handleCancelAddress = () => {
     setAddressForm({ ...emptyAddress });
     setEditingAddressId(null);
     setShowAddressForm(false);
   };
 
-  // Profile Initials
+  // ===================================
+  // PROFILE INITIALS
+  // ===================================
+
   const initials = profile.name
     ? profile.name
         .trim()
@@ -196,24 +413,48 @@ function Profile() {
         .toUpperCase()
     : "U";
 
+  // ===================================
+  // LOADING
+  // ===================================
+
+  if (loading) {
+    return (
+      <div className="ProfilePage">
+        <div className="ProfileContainer">
+          <h2>Loading your profile...</h2>
+        </div>
+      </div>
+    );
+  }
+
+  // ===================================
+  // UI
+  // ===================================
+
   return (
     <div className="ProfilePage">
       <div className="ProfileContainer">
 
-        {/* PAGE HEADING */}
         <div className="ProfileHeading">
           <span>YOUR ACCOUNT</span>
           <h1>My Profile</h1>
           <p>
-            Manage your personal information and delivery
-            addresses.
+            Manage your personal information and delivery addresses.
           </p>
         </div>
 
-        {/* PERSONAL INFORMATION CARD */}
+        {error && (
+          <p className="ProfileSuccess" style={{ color: "red" }}>
+            {error}
+          </p>
+        )}
+
+        {/* PERSONAL INFORMATION */}
+
         <div className="ProfileCard">
 
           <div className="ProfileTop">
+
             <div className="ProfileAvatar">
               {initials}
             </div>
@@ -232,11 +473,13 @@ function Profile() {
                 Edit Profile
               </button>
             )}
+
           </div>
 
           <div className="ProfileDivider"></div>
 
           <form onSubmit={handleProfileSave}>
+
             <div className="ProfileFormHeading">
               <h3>Personal Information</h3>
               <p>Keep your contact details up to date.</p>
@@ -245,55 +488,37 @@ function Profile() {
             <div className="ProfileFields">
 
               <div className="ProfileField">
-                <label htmlFor="profileName">
-                  Full Name *
-                </label>
-
+                <label>Full Name *</label>
                 <input
-                  id="profileName"
                   type="text"
                   name="name"
                   value={profile.name}
                   onChange={handleProfileChange}
-                  placeholder="Enter your full name"
                   disabled={!isEditing}
                   required
                 />
               </div>
 
               <div className="ProfileField">
-                <label htmlFor="profileEmail">
-                  Email Address *
-                </label>
-
+                <label>Email Address *</label>
                 <input
-                  id="profileEmail"
                   type="email"
-                  name="email"
                   value={profile.email}
-                  onChange={handleProfileChange}
-                  placeholder="Enter your email"
-                  disabled={!isEditing}
-                  required
+                  disabled
                 />
               </div>
 
               <div className="ProfileField">
-                <label htmlFor="profilePhone">
-                  Phone Number
-                </label>
-
+                <label>Phone Number *</label>
                 <input
-                  id="profilePhone"
                   type="tel"
                   name="phone"
                   value={profile.phone}
                   onChange={handleProfileChange}
-                  placeholder="Enter 10-digit mobile number"
                   pattern="[6-9][0-9]{9}"
                   maxLength={10}
-                  inputMode="numeric"
                   disabled={!isEditing}
+                  required
                 />
               </div>
 
@@ -301,10 +526,12 @@ function Profile() {
 
             {isEditing && (
               <div className="ProfileActions">
+
                 <button
                   type="button"
                   className="ProfileCancelBtn"
                   onClick={handleProfileCancel}
+                  disabled={saving}
                 >
                   Cancel
                 </button>
@@ -312,9 +539,11 @@ function Profile() {
                 <button
                   type="submit"
                   className="ProfileSaveBtn"
+                  disabled={saving}
                 >
-                  Save Changes
+                  {saving ? "Saving..." : "Save Changes"}
                 </button>
+
               </div>
             )}
 
@@ -323,13 +552,16 @@ function Profile() {
                 ✓ Your profile has been updated successfully!
               </p>
             )}
+
           </form>
         </div>
 
-        {/* SAVED ADDRESSES CARD */}
+        {/* SAVED ADDRESSES */}
+
         <div className="AddressCard">
 
           <div className="AddressHeader">
+
             <div>
               <span className="AddressSubtitle">
                 DELIVERY DETAILS
@@ -338,8 +570,7 @@ function Profile() {
               <h2>Saved Addresses</h2>
 
               <p>
-                Manage your delivery locations for a
-                smoother ordering experience.
+                Manage your delivery locations for a smoother ordering experience.
               </p>
             </div>
 
@@ -352,9 +583,11 @@ function Profile() {
                 + Add Address
               </button>
             )}
+
           </div>
 
-          {/* ADD / EDIT ADDRESS FORM */}
+          {/* ADDRESS FORM */}
+
           {showAddressForm && (
             <form
               className="AddressForm"
@@ -369,62 +602,41 @@ function Profile() {
                       : "Add New Address"}
                   </h3>
 
-                  <p>
-                    Enter the complete details for accurate delivery.
-                  </p>
+                  <p>Enter complete delivery details.</p>
                 </div>
               </div>
 
               <div className="AddressFields">
 
-                {/* RECIPIENT DETAILS */}
                 <div className="AddressSectionTitle">
                   <span>01</span>
                   Recipient Information
                 </div>
 
-                <div className="ProfileField">
-                  <label>Full Name *</label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    value={addressForm.fullName}
-                    onChange={handleAddressChange}
-                    placeholder="Recipient's full name"
-                    autoComplete="name"
-                    required
-                  />
-                </div>
-
-                <div className="ProfileField">
-                  <label>Phone Number *</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={addressForm.phone}
-                    onChange={handleAddressChange}
-                    placeholder="10-digit mobile number"
-                    pattern="[6-9][0-9]{9}"
-                    maxLength={10}
-                    inputMode="numeric"
-                    autoComplete="tel"
-                    required
-                  />
-                </div>
-
-                <div className="ProfileField">
-                  <label>Alternate Phone Number</label>
-                  <input
-                    type="tel"
-                    name="alternatePhone"
-                    value={addressForm.alternatePhone}
-                    onChange={handleAddressChange}
-                    placeholder="Optional alternate number"
-                    pattern="[6-9][0-9]{9}"
-                    maxLength={10}
-                    inputMode="numeric"
-                  />
-                </div>
+                {[
+                  ["fullName", "Full Name", true],
+                  ["phone", "Phone Number", true],
+                  ["alternatePhone", "Alternate Phone Number", false],
+                ].map(([name, label, required]) => (
+                  <div className="ProfileField" key={name}>
+                    <label>{label}</label>
+                    <input
+                      type={name === "fullName" ? "text" : "tel"}
+                      name={name}
+                      value={addressForm[name]}
+                      onChange={handleAddressChange}
+                      required={required}
+                      maxLength={name === "fullName" ? 100 : 10}
+                      pattern={
+                        name === "fullName"
+                          ? undefined
+                          : name === "phone" || name === "alternatePhone"
+                          ? "[6-9][0-9]{9}"
+                          : undefined
+                      }
+                    />
+                  </div>
+                ))}
 
                 <div className="ProfileField">
                   <label>Address Type *</label>
@@ -440,104 +652,41 @@ function Profile() {
                   </select>
                 </div>
 
-                {/* ADDRESS DETAILS */}
                 <div className="AddressSectionTitle">
                   <span>02</span>
                   Complete Address
                 </div>
 
-                <div className="ProfileField">
-                  <label>House / Flat / Building No. *</label>
-                  <input
-                    type="text"
-                    name="house"
-                    value={addressForm.house}
-                    onChange={handleAddressChange}
-                    placeholder="House or flat number"
-                    autoComplete="address-line1"
-                    required
-                  />
-                </div>
+                {[
+                  ["houseNumber", "House / Flat / Building No."],
+                  ["street", "Street / Road"],
+                  ["area", "Area / Locality"],
+                  ["landmark", "Landmark"],
+                  ["city", "City"],
+                  ["state", "State"],
+                  ["pincode", "PIN Code"],
+                ].map(([name, label]) => (
+                  <div className="ProfileField" key={name}>
+                    <label>
+                      {label} {name !== "landmark" ? "*" : ""}
+                    </label>
 
-                <div className="ProfileField">
-                  <label>Street / Road *</label>
-                  <input
-                    type="text"
-                    name="street"
-                    value={addressForm.street}
-                    onChange={handleAddressChange}
-                    placeholder="Street or road name"
-                    autoComplete="address-line2"
-                    required
-                  />
-                </div>
+                    <input
+                      type="text"
+                      name={name}
+                      value={addressForm[name]}
+                      onChange={handleAddressChange}
+                      required={name !== "landmark"}
+                      maxLength={name === "pincode" ? 6 : undefined}
+                      pattern={
+                        name === "pincode"
+                          ? "[1-9][0-9]{5}"
+                          : undefined
+                      }
+                    />
+                  </div>
+                ))}
 
-                <div className="ProfileField">
-                  <label>Area / Locality *</label>
-                  <input
-                    type="text"
-                    name="area"
-                    value={addressForm.area}
-                    onChange={handleAddressChange}
-                    placeholder="Enter area or locality"
-                    required
-                  />
-                </div>
-
-                <div className="ProfileField">
-                  <label>Landmark</label>
-                  <input
-                    type="text"
-                    name="landmark"
-                    value={addressForm.landmark}
-                    onChange={handleAddressChange}
-                    placeholder="Nearby landmark (optional)"
-                  />
-                </div>
-
-                <div className="ProfileField">
-                  <label>City *</label>
-                  <input
-                    type="text"
-                    name="city"
-                    value={addressForm.city}
-                    onChange={handleAddressChange}
-                    placeholder="Enter city"
-                    autoComplete="address-level2"
-                    required
-                  />
-                </div>
-
-                <div className="ProfileField">
-                  <label>State *</label>
-                  <input
-                    type="text"
-                    name="state"
-                    value={addressForm.state}
-                    onChange={handleAddressChange}
-                    placeholder="Enter state"
-                    autoComplete="address-level1"
-                    required
-                  />
-                </div>
-
-                <div className="ProfileField">
-                  <label>PIN Code *</label>
-                  <input
-                    type="text"
-                    name="pincode"
-                    value={addressForm.pincode}
-                    onChange={handleAddressChange}
-                    placeholder="6-digit PIN code"
-                    pattern="[1-9][0-9]{5}"
-                    maxLength={6}
-                    inputMode="numeric"
-                    autoComplete="postal-code"
-                    required
-                  />
-                </div>
-
-                {/* DELIVERY INSTRUCTIONS */}
                 <div className="AddressSectionTitle">
                   <span>03</span>
                   Delivery Preferences
@@ -549,15 +698,14 @@ function Profile() {
                     name="instructions"
                     value={addressForm.instructions}
                     onChange={handleAddressChange}
-                    placeholder="E.g. Ring the doorbell, call before delivery, leave at reception..."
                     rows={3}
                   />
                 </div>
 
               </div>
 
-              {/* FORM BUTTONS */}
               <div className="AddressFormActions">
+
                 <button
                   type="button"
                   className="ProfileCancelBtn"
@@ -574,12 +722,14 @@ function Profile() {
                     ? "Update Address"
                     : "Save Address"}
                 </button>
+
               </div>
 
             </form>
           )}
 
           {/* ADDRESS LIST */}
+
           <div className="AddressList">
 
             {addresses.length === 0 && !showAddressForm && (
@@ -589,8 +739,7 @@ function Profile() {
                 <h3>No Saved Addresses Yet</h3>
 
                 <p>
-                  Add your delivery address to enjoy
-                  quick and convenient ordering.
+                  Add your delivery address for convenient ordering.
                 </p>
 
                 <button
@@ -604,16 +753,12 @@ function Profile() {
             )}
 
             {addresses.map((address) => (
-              <div
-                className="SavedAddress"
-                key={address.id}
-              >
+              <div className="SavedAddress" key={address.id}>
 
                 <div className="SavedAddressTop">
 
                   <div className="AddressType">
                     <span className="AddressPin">📍</span>
-
                     <h3>{address.label}</h3>
 
                     {address.isDefault && (
@@ -624,6 +769,7 @@ function Profile() {
                   </div>
 
                   <div className="AddressActions">
+
                     <button
                       type="button"
                       onClick={() => handleEditAddress(address)}
@@ -637,11 +783,13 @@ function Profile() {
                     >
                       Delete
                     </button>
+
                   </div>
 
                 </div>
 
                 <div className="SavedAddressDetails">
+
                   <p className="RecipientName">
                     {address.fullName}
                   </p>
@@ -652,21 +800,17 @@ function Profile() {
 
                   {address.alternatePhone && (
                     <p>
-                      <strong>Alternate:</strong>{" "}
-                      {address.alternatePhone}
+                      <strong>Alternate:</strong> {address.alternatePhone}
                     </p>
                   )}
 
                   <p>
-                    {address.house}, {address.street},
-                    {" "}{address.area}
-                    {address.landmark &&
-                      `, Near ${address.landmark}`}
+                    {address.houseNumber}, {address.street}, {address.area}
+                    {address.landmark && `, Near ${address.landmark}`}
                   </p>
 
                   <p>
-                    {address.city}, {address.state}
-                    {" "}- {address.pincode}
+                    {address.city}, {address.state} - {address.pincode}
                   </p>
 
                   {address.instructions && (
@@ -675,6 +819,7 @@ function Profile() {
                       {address.instructions}
                     </p>
                   )}
+
                 </div>
 
                 {!address.isDefault && (
