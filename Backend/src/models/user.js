@@ -1,39 +1,92 @@
 
 const mongoose = require("mongoose");
 
+// ADDRESS SCHEMA
+
+
 const addressSchema = new mongoose.Schema(
   {
+    fullName: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    phone: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    alternatePhone: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    label: {
+      type: String,
+      enum: ["Home", "Work", "Other"],
+      default: "Home",
+    },
+
     houseNumber: {
       type: String,
       trim: true,
+      default: "",
     },
+
     street: {
       type: String,
       trim: true,
+      default: "",
     },
+
     area: {
       type: String,
       trim: true,
+      default: "",
     },
-    city: {
-      type: String,
-      trim: true,
-    },
-    state: {
-      type: String,
-      trim: true,
-    },
-    pincode: {
-      type: String,
-      trim: true,
-    },
+
     landmark: {
       type: String,
       trim: true,
+      default: "",
+    },
+
+    city: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    state: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    pincode: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    instructions: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    isDefault: {
+      type: Boolean,
+      default: false,
     },
   },
-  { _id: false }
+  { timestamps: true }
 );
+
+// USER SCHEMA
 
 const userSchema = new mongoose.Schema(
   {
@@ -57,6 +110,7 @@ const userSchema = new mongoose.Schema(
       required: true,
     },
 
+    // Contact Details
     contactNumber: {
       type: String,
       trim: true,
@@ -89,10 +143,20 @@ const userSchema = new mongoose.Schema(
     },
 
     // Password Reset
-    resetPasswordToken: String,
-    resetPasswordExpire: Date,
+    resetPasswordToken: {
+      type: String,
+    },
+
+    resetPasswordExpire: {
+      type: Date,
+    },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+  }
 );
+
+
+// EXPORT USER MODEL
 
 module.exports = mongoose.model("User", userSchema);

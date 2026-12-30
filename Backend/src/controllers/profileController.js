@@ -1,7 +1,5 @@
-
 const User = require("../models/user");
 
-// GET PROFILE
 const getProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select(
@@ -19,7 +17,6 @@ const getProfile = async (req, res) => {
       success: true,
       user,
     });
-
   } catch (error) {
     console.log("Get profile error:", error);
 
@@ -30,13 +27,14 @@ const getProfile = async (req, res) => {
   }
 };
 
-
+// ===================================
 // UPDATE PROFILE
+// ===================================
+
 const updateProfile = async (req, res) => {
   try {
     const { name, contactNumber, addresses } = req.body;
 
-    // Validate name
     if (!name || typeof name !== "string" || !name.trim()) {
       return res.status(400).json({
         success: false,
@@ -44,10 +42,9 @@ const updateProfile = async (req, res) => {
       });
     }
 
-    // Validate contact number
     if (
       typeof contactNumber !== "string" ||
-      !/^\d{10}$/.test(contactNumber.trim())
+      !/^[6-9]\d{9}$/.test(contactNumber.trim())
     ) {
       return res.status(400).json({
         success: false,
@@ -55,7 +52,6 @@ const updateProfile = async (req, res) => {
       });
     }
 
-    // Validate addresses
     if (!Array.isArray(addresses) || addresses.length === 0) {
       return res.status(400).json({
         success: false,
@@ -64,14 +60,9 @@ const updateProfile = async (req, res) => {
     }
 
     for (const address of addresses) {
-      if (!address || typeof address !== "object" || Array.isArray(address)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid address",
-        });
-      }
-
       const requiredFields = [
+        "fullName",
+        "phone",
         "houseNumber",
         "street",
         "area",
@@ -79,6 +70,13 @@ const updateProfile = async (req, res) => {
         "state",
         "pincode",
       ];
+
+      if (!address || typeof address !== "object" || Array.isArray(address)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid address",
+        });
+      }
 
       for (const field of requiredFields) {
         if (
@@ -92,15 +90,31 @@ const updateProfile = async (req, res) => {
         }
       }
 
+      if (!/^[6-9]\d{9}$/.test(address.phone.trim())) {
+        return res.status(400).json({
+          success: false,
+          message: "Enter a valid address phone number",
+        });
+      }
+
       if (!/^\d{6}$/.test(address.pincode.trim())) {
         return res.status(400).json({
           success: false,
           message: "Invalid PIN code",
         });
       }
+
+      if (
+        address.alternatePhone &&
+        !/^[6-9]\d{9}$/.test(address.alternatePhone.trim())
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid alternate phone number",
+        });
+      }
     }
 
-    // Find logged-in user
     const user = await User.findById(req.user.id);
 
     if (!user) {
@@ -110,18 +124,27 @@ const updateProfile = async (req, res) => {
       });
     }
 
-    // Update only allowed fields
     user.name = name.trim();
     user.contactNumber = contactNumber.trim();
 
-    user.addresses = addresses.map((address) => ({
+    user.addresses = addresses.map((address, index) => ({
+      fullName: address.fullName.trim(),
+      phone: address.phone.trim(),
+      alternatePhone: address.alternatePhone?.trim() || "",
+      label: ["Home", "Work", "Other"].includes(address.label)
+        ? address.label
+        : "Home",
+
       houseNumber: address.houseNumber.trim(),
       street: address.street.trim(),
       area: address.area.trim(),
+      landmark: address.landmark?.trim() || "",
       city: address.city.trim(),
       state: address.state.trim(),
       pincode: address.pincode.trim(),
-      landmark: address.landmark?.trim() || "",
+
+      instructions: address.instructions?.trim() || "",
+      isDefault: address.isDefault === true || index === 0,
     }));
 
     user.profileCompleted = true;
@@ -137,7 +160,6 @@ const updateProfile = async (req, res) => {
       message: "Profile updated successfully",
       user: updatedUser,
     });
-
   } catch (error) {
     console.log("Update profile error:", error);
 
@@ -147,6 +169,10 @@ const updateProfile = async (req, res) => {
     });
   }
 };
+
+// ===================================
+// EXPORT CONTROLLERS
+// ===================================
 
 module.exports = {
   getProfile,

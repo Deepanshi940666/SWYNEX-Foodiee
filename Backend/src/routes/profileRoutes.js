@@ -1,18 +1,23 @@
-
 const express = require("express");
 const router = express.Router();
 
+// Middleware
 const authMiddleware = require("../middleware/authMiddleware");
 
+// Controllers
 const {
   getProfile,
   updateProfile,
 } = require("../controllers/profileController");
 
-// Get logged-in user's profile
+// ===================================
+// GET LOGGED-IN USER PROFILE
+// ===================================
 router.get("/", authMiddleware, getProfile);
 
-// Update logged-in user's profile
+// ===================================
+// UPDATE LOGGED-IN USER PROFILE
+// ===================================
 router.put("/", authMiddleware, updateProfile);
 
 module.exports = router;
