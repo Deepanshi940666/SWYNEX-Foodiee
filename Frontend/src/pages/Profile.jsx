@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import "../components/Profile.css";
+import "../component/Profile.css";
 
 const API = "http://localhost:3000";
 
